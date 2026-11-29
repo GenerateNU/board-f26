@@ -205,14 +205,14 @@ public class TurnManager : MonoBehaviour
 
         if (gameOverScreenPrefab != null)
         {
-            if (!won)
+            GameOverScreen gameOverScreen = Instantiate(gameOverScreenPrefab, transform);
+            if(!won) 
             {
-                SceneManager.LoadScene("MainMenu");
-                return;
-            }
+                gameOverScreen.GoToMainMenu();
+            } 
             else
             {
-                Instantiate(gameOverScreenPrefab).Show(won);
+                gameOverScreen.Show(won);
             }
         }
         else

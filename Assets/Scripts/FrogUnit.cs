@@ -1,7 +1,10 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.Serialization;
 using System.Threading.Tasks;
+using Unity.AppUI.MVVM;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public enum ActionType
@@ -28,7 +31,9 @@ public class FrogUnit : MonoBehaviour
     private BasicNode _startingLilyPad;
     [Tooltip("Smaller numbers are faster speeds. 0.5 would make it 2x faster 2 would make it 1/2 slower.")]
     [SerializeField]
-    private float _hopSpeed;
+    private float _hopDurationSeconds;
+    [SerializeField]
+    private float _hopHeight = 0.5f;
     [Tooltip("Lower numbers allow for movement to be smoother but may be more performance intensive.")]
     [SerializeField]
     private float _moveTimeStep;
@@ -37,18 +42,23 @@ public class FrogUnit : MonoBehaviour
     private bool _frogSucceeded = false;
 
     [Header("Actions")]
-    // sprint 2 skel
-    // needs to be public to check for respawn
-    public BasicNode respawnNode;
-
+    [Tooltip("Egg prefab (with the DecoyEgg script). Laying it lures the fish away from frogs.")]
     [SerializeField]
     private GameObject eggPrefab;
+
+    // This frog's egg that hasn't been eaten yet (one at a time).
+    private DecoyEgg _activeEgg;
+    public bool HasActiveEgg => _activeEgg != null;
 
     public bool HasActedThisTurn { get; set; } = false;
 
     private bool _endTurnPending;
 
     public int AssignedPlayer => _assignedPlayer;
+
+
+    [SerializeField] ScoreRender iconUI;
+    [SerializeField] CrownUI crown;
 
     void Awake()
     {
@@ -62,6 +72,8 @@ public class FrogUnit : MonoBehaviour
             TurnManager.Instance.RegisterFrog(this, _assignedPlayer);
         else
             Debug.LogWarning($"{name}: no TurnManager in the scene, so this frog can't take turns.");
+
+        iconUI.initiateScore(Score);
     }
 
     public void KillFrog()
@@ -102,9 +114,16 @@ public class FrogUnit : MonoBehaviour
     public void AddScore(int points)
     {
         Score += points;
+        iconUI.UpdateScoreText(Score);
+        crown.GoToLeadingPlayer();
     }
 
     // Turn Logic
+    private bool IsMyTurn()
+    {
+        return TurnManager.Instance != null && TurnManager.Instance.IsPlayersTurn(_assignedPlayer);
+    }
+
     public void StartTurn()
     {
         HasMovedThisTurn = false;
@@ -131,7 +150,7 @@ public class FrogUnit : MonoBehaviour
 
     public void EndPlayerTurn()
     {
-        if (_endTurnPending) return;
+        if (_endTurnPending || !IsMyTurn()) return;
         _endTurnPending = true;
         StartCoroutine(EndTurnWhenReady());
     }
@@ -144,7 +163,8 @@ public class FrogUnit : MonoBehaviour
         }
 
         // Still our turn? (Something else may have advanced it meanwhile.)
-        if (TurnManager.Instance != null)
+        // Without this check, a late end-turn could skip the NEXT player's turn.
+        if (IsMyTurn())
         {
             TurnManager.Instance.AdvanceTurn();
         }
@@ -163,7 +183,7 @@ public class FrogUnit : MonoBehaviour
     public bool IsActionAvailable(ActionType action)
     {
         // Nothing is available outside this frog's turn, or once it has asked to end its turn.
-        if (_endTurnPending) return false;
+        if (!IsMyTurn() || _endTurnPending) return false;
 
         switch (action)
         {
@@ -172,7 +192,7 @@ public class FrogUnit : MonoBehaviour
             case ActionType.HopAgain:
                 return !HasActedThisTurn;
             case ActionType.LayEgg:
-                return !HasActedThisTurn && respawnNode == null;
+                return !HasActedThisTurn && !HasActiveEgg; // one uneaten egg per frog at a time
             case ActionType.EndTurn:
                 return true;
             default:
@@ -232,16 +252,21 @@ public class FrogUnit : MonoBehaviour
     private async Task MoveFrog(Vector3 newPosition)
     {
         Vector3 originalPosition = transform.position;
-        float currentTime = 0f;
+        float elapsed = 0f;
 
-        while (transform.position != newPosition)
+        while (elapsed < _hopDurationSeconds)
         {
-            transform.position = Vector3.Lerp(originalPosition, newPosition, currentTime / _hopSpeed);
-            await Awaitable.WaitForSecondsAsync(_moveTimeStep);
+            float step = Mathf.Min(_moveTimeStep, _hopDurationSeconds - elapsed);
+            elapsed += step;
+            float progress = elapsed / _hopDurationSeconds;
+            float hopOffset = Mathf.Sin(progress * Mathf.PI) * _hopHeight;
+            transform.position = Vector3.Lerp(originalPosition, newPosition, progress) + Vector3.up * hopOffset;
+
+            if (elapsed < _hopDurationSeconds) await Awaitable.WaitForSecondsAsync(step);
             if (this == null) return; // frog was destroyed mid-hop
-            currentTime += _moveTimeStep;
         }
 
+        transform.position = newPosition;
         _isHopping = false;
         AudioManager.Instance?.PlayLand(); //PLAYS ONE OF 3 LANDING SFX
         InputHandler.Instance?.EndAnimation();
@@ -326,14 +351,25 @@ public class FrogUnit : MonoBehaviour
         if (ShouldEndTurn(HasActedThisTurn)) { EndPlayerTurn(); }
     }
 
+    // Lays a decoy egg on the frog's current pad. While any eggs exist, the fish chases eggs instead of frogs.
     private void LayEgg()
     {
-        return;
         BasicNode currentPad = GetLilyPadFrogOn();
         if (currentPad == null) return;
+        if (eggPrefab == null)
+        {
+            Debug.LogWarning($"{name}: no Egg Prefab assigned on FrogUnit.");
+            return;
+        }
 
-        currentPad.SpawnObjectOnPad(eggPrefab);
-        respawnNode = currentPad;
+        // Spawn the decoy on this pad and tell it where it is.
+        GameObject eggObject = Instantiate(eggPrefab, currentPad.transform.position, Quaternion.identity);
+        DecoyEgg egg = eggObject.GetComponent<DecoyEgg>();
+        if (egg == null) egg = eggObject.AddComponent<DecoyEgg>(); // safety if the prefab is missing it
+        egg.Init(currentPad, this);
+        _activeEgg = egg;
+
+        Debug.Log($"{name} laid a decoy egg on {currentPad.name}");
         HasActedThisTurn = true;
         if (ShouldEndTurn(HasActedThisTurn)) { EndPlayerTurn(); }
     }
