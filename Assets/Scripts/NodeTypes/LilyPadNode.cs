@@ -53,14 +53,15 @@ public class LilyPadNode : BasicNode
         int randomLilyPad = Random.Range(0, visualOptions.Length);
         int randomAnimation = Random.Range(0, animOptions.Length);
         GameObject newObject = Instantiate(visualOptions[randomLilyPad], this.gameObject.transform);
-        GameObject animObject = Instantiate(animOptions[randomAnimation], this.gameObject.transform);
 
         Destroy(lilyPadForEditor);
         lilyPadForEditor = newObject;
+        LilyPadAndRipple objectOffset = newObject.GetComponent<LilyPadAndRipple>();
+        GameObject animObject = Instantiate(animOptions[randomAnimation], objectOffset.RippleOffsets[randomAnimation]);
         lilyPadAnimation = animObject;
 
         Transform animTransform;
-        animTransform = animObject.GetComponent<Transform>();
+        animTransform = objectOffset.RippleOffsets[randomAnimation];
         if (!animTransform) { Debug.Log("Couldn't get ripple animation transform"); }
 
         if (padTransform == null)
@@ -71,12 +72,12 @@ public class LilyPadNode : BasicNode
 
         float randomRotation = Random.Range(0f, 360f);
         // x and z are already set up in the child object, rotate y
-        padTransform.localEulerAngles = new Vector3(0, randomRotation, 0);
-        animTransform.localEulerAngles = new Vector3(animTransform.localEulerAngles.x, randomRotation, animTransform.localEulerAngles.z);
+        //padTransform.localEulerAngles = new Vector3(padTransform.localEulerAngles.x, randomRotation, padTransform.localEulerAngles.z);
+        //animTransform.localEulerAngles = new Vector3(animTransform.localEulerAngles.x, randomRotation, animTransform.localEulerAngles.z);
 
         // +-10% size, relative to the current size.
         float size = Random.Range(0.9f, 1.1f);
-        padTransform.localScale *= size;
-        animTransform.localScale *= size;
+        //padTransform.localScale *= size;
+        //animTransform.localScale *= size;
     }
 }
