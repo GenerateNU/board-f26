@@ -48,9 +48,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LilyPadNode
   neighbors:
   - {fileID: 0}
-  lilypadAnimation: {fileID: 0}
+  lilypadAnimationOptions: []
   isFishOnlyNode: 0
   randomizeLook: 1
+  visualOptions:
+  - visualOptions:
+    - {fileID: 2513171039760229811, guid: ba6d50e544a3d2646b090cd02c0e2ed7, type: 3}
+    - {fileID: 6421044846311529311, guid: f5c2a3e43b222574ca1fb4eda7d67413, type: 3}
+    - {fileID: 7899911701423019450, guid: b57d3d1608ba2874eb2c5d457fa98e8b, type: 3}
+    rippleOptions:
+    - {fileID: 290846652778729425, guid: 574d8eb107293b745bc628815f2d44f2, type: 3}
+    - {fileID: 867178151341738889, guid: 140c17bcd1eab71458dcfdaeede739e8, type: 3}
+    - {fileID: 778177202163916544, guid: 6130ce5d6d8ec1f4ea7b39cbb2574ee0, type: 3}
+    chance: 100
   lilyPadVisualOption:
   - {fileID: 2513171039760229811, guid: ba6d50e544a3d2646b090cd02c0e2ed7, type: 3}
   - {fileID: 6421044846311529311, guid: f5c2a3e43b222574ca1fb4eda7d67413, type: 3}

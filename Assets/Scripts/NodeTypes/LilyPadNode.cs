@@ -3,6 +3,15 @@ using UnityEngine;
 
 public enum NodeHazard { None, Mites, Alligator, Winning }
 
+[System.Serializable]
+public struct LilyPadVisual
+{
+    public GameObject[] visualOptions;
+    public GameObject[] rippleOptions;
+    [Tooltip("Assuming we will generate a random number from 0-100, how many times out of 100 do we want this to show up?")]
+    public float chance;
+}
+
 public class LilyPadNode : BasicNode
 {
     public override bool IsTraversable => !IsOccupied && !isFishOnlyNode;
@@ -10,13 +19,14 @@ public class LilyPadNode : BasicNode
     [Header("Visual Variety")]
     [Tooltip("Randomize rotation, size and look when the game starts.")]
     [SerializeField] protected bool randomizeLook = true;
+    [SerializeField] protected LilyPadVisual[] visualOptions;
     [SerializeField] protected GameObject[] lilyPadVisualOption;
     [SerializeField] protected GameObject lilyPadForEditor;
     private Transform padTransform;
 
     protected virtual void Awake()
     {
-        if (randomizeLook) RandomizeLook(lilyPadVisualOption);
+        if (randomizeLook) RandomizeLook(visualOptions);
     }
 
     public override void CroakUsedOnPad()
@@ -28,14 +38,30 @@ public class LilyPadNode : BasicNode
     }
 
     // Makes each pad look a little different: notch direction, size and leaf art.
-    protected void RandomizeLook(GameObject[] visualOptions)
+    protected void RandomizeLook(LilyPadVisual[] visualOptions)
+    {
+        if (visualOptions.Length < 1) { return; }
+        int randomLilyPadNum = Random.Range(0, visualOptions.Length);
+        LilyPadVisual visual = visualOptions[randomLilyPadNum];
+
+        // Get random lilypad and ripple and instantiate
+        RandomizeLilypad(visual.visualOptions, visual.rippleOptions);
+    }
+    protected void RandomizeLilypad(GameObject[] visualOptions, GameObject[] animOptions)
     {
         if (visualOptions.Length < 1) { return; }
         int randomLilyPad = Random.Range(0, visualOptions.Length);
+        int randomAnimation = Random.Range(0, animOptions.Length);
         GameObject newObject = Instantiate(visualOptions[randomLilyPad], this.gameObject.transform);
+        GameObject animObject = Instantiate(animOptions[randomAnimation], this.gameObject.transform);
 
         Destroy(lilyPadForEditor);
         lilyPadForEditor = newObject;
+        lilyPadAnimation = animObject;
+
+        Transform animTransform;
+        animTransform = animObject.GetComponent<Transform>();
+        if (!animTransform) { Debug.Log("Couldn't get ripple animation transform"); }
 
         if (padTransform == null)
         {
@@ -43,11 +69,14 @@ public class LilyPadNode : BasicNode
             if (!padTransform) { Debug.Log("Couldn't get pad transform"); }
         }
 
+        float randomRotation = Random.Range(0f, 360f);
         // x and z are already set up in the child object, rotate y
-        padTransform.localEulerAngles = new Vector3(0, Random.Range(0f, 360f), 0);
+        padTransform.localEulerAngles = new Vector3(0, randomRotation, 0);
+        animTransform.localEulerAngles = new Vector3(animTransform.localEulerAngles.x, randomRotation, animTransform.localEulerAngles.z);
 
         // +-10% size, relative to the current size.
         float size = Random.Range(0.9f, 1.1f);
         padTransform.localScale *= size;
+        animTransform.localScale *= size;
     }
 }

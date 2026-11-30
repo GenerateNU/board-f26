@@ -6,7 +6,9 @@ Mites are permanently dispelled by a Frog croaking within 2 nodes of it.
 */
 public class MiteNode : LilyPadNode
 {
-    [SerializeField] private GameObject[] lilyPadMiteVisualOption;
+    [SerializeField] private LilyPadVisual[] lilyPadMiteVisualOption;
+
+    [SerializeField] private GameObject[] lilyPadMiteVisualOpt;
     public override bool IsTraversable => !IsOccupied;
     public override NodeHazard NodeType => MitesActive ? NodeHazard.Mites : NodeHazard.None;
     public bool MitesActive { get; private set; }
@@ -39,7 +41,7 @@ public class MiteNode : LilyPadNode
         }
         else
         {
-            RandomizeLook(lilyPadVisualOption);
+            RandomizeLook(visualOptions);
         }
     }
 }
