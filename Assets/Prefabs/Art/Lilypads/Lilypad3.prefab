@@ -231,7 +231,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a37a663569663ab48a441fd444db1d0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LilyPadAndRipple
-  LilyPad: {fileID: 5337989749850677374}
+  LilyPad: {fileID: 3667640509616562121}
   RippleOffsets:
   - {fileID: 1780378135029320037}
   - {fileID: 9021024578731160295}

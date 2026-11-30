@@ -17,7 +17,7 @@ public class MiteNode : LilyPadNode
     {
         if (randomizeLook)
         {
-            //base.RandomizeLook(lilyPadMiteVisualOption);
+            base.RandomizeLook(lilyPadMiteVisualOption);
         }
     }
 
