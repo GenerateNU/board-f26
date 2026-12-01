@@ -9,4 +9,5 @@ public class LilyPadAndRipple : MonoBehaviour
     public Transform[] RippleOffsets;
     public Transform FlowerPosition;
     public bool IsRock;
+    public bool FlowerSpawned = false;
 }

@@ -5489,7 +5489,7 @@ PrefabInstance:
     - target: {fileID: 6195793750073272769, guid: 9fab6a429bce38249b663b10e30533d7, type: 3}
       propertyPath: m_sharedMaterial
       value: 
-      objectReference: {fileID: 2100000, guid: e73a58f6e2794ae7b1b7e50b7fb811b0, type: 2}
+      objectReference: {fileID: 1967905013526479904, guid: 8af1d571131ead64a829598bd0e5e7db, type: 2}
     - target: {fileID: 6195793750073272769, guid: 9fab6a429bce38249b663b10e30533d7, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4292280255
@@ -9090,6 +9090,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3273927560889615174, guid: e1960d196e05dcb4eb3e461cba1455cb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.09
+      objectReference: {fileID: 0}
     - target: {fileID: 4830008500480045123, guid: e1960d196e05dcb4eb3e461cba1455cb, type: 3}
       propertyPath: m_Name
       value: Turtle
@@ -9126,6 +9130,10 @@ PrefabInstance:
       propertyPath: 'secondaryNeighbors.Array.data[0]'
       value: 
       objectReference: {fileID: 370554230}
+    - target: {fileID: 6926756614063986918, guid: e1960d196e05dcb4eb3e461cba1455cb, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

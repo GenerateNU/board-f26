@@ -28,6 +28,7 @@ public class MiteNode : LilyPadNode
 
     public override void CroakUsedOnPad()
     {
+        if (MitesActive == false) { return; }
         MitesActive = false;
         UpdateMaterial(false);
     }

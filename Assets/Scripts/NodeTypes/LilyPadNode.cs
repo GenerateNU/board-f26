@@ -46,6 +46,7 @@ public class LilyPadNode : BasicNode
         LilyPadAndRipple flowerOffset = padTransform.GetComponentInChildren<LilyPadAndRipple>();
         if (flowerOffset.IsRock) { return; }
         GameObject newObject = Instantiate(flowerObjects[Random.Range(0, flowerObjects.Length)], flowerOffset.FlowerPosition);
+        flowerOffset.FlowerSpawned = true;
     }
 
     // Makes each pad look a little different: notch direction, size and leaf art.
@@ -106,7 +107,12 @@ public class LilyPadNode : BasicNode
         if (keepScale)
         {
             padTransform.localScale = originalScale;
-            padTransform.localScale *= 1.1f; // Mite pads tend to be a bit larger than normal ones
+            if (objectOffset.FlowerSpawned)
+            {
+                // Mite pads tend to be a bit larger than normal ones
+                // Enlarge lilypad slightly to make sure flower does not fall off
+                padTransform.localScale *= 1.1f;
+            }
         }
         else
         {
