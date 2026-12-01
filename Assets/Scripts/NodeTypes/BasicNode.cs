@@ -20,6 +20,7 @@ public abstract class BasicNode : MonoBehaviour
     protected virtual void Start()
     {
         CurrentFrogsOnPad = 0;
+
         if (lilypadAnimationOptions.Length < 1) { return; }
         int randAnimNum = Random.Range(0, lilypadAnimationOptions.Length);
         lilyPadAnimation = lilypadAnimationOptions[randAnimNum];

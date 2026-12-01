@@ -20,7 +20,6 @@ public class LilyPadNode : BasicNode
     [Tooltip("Randomize rotation, size and look when the game starts.")]
     [SerializeField] protected bool randomizeLook = true;
     [SerializeField] protected LilyPadVisual[] visualOptions;
-    [SerializeField] protected GameObject[] lilyPadVisualOption;
     [SerializeField] protected GameObject lilyPadForEditor;
     private Transform padTransform;
 
@@ -41,11 +40,18 @@ public class LilyPadNode : BasicNode
     protected void RandomizeLook(LilyPadVisual[] visualOptions)
     {
         if (visualOptions.Length < 1) { return; }
-        int randomLilyPadNum = Random.Range(0, visualOptions.Length);
-        LilyPadVisual visual = visualOptions[randomLilyPadNum];
-
-        // Get random lilypad and ripple and instantiate
-        RandomizeLilypad(visual.visualOptions, visual.rippleOptions);
+        int randomLilyPadNum = Random.Range(0, 100);
+        float probabilitySoFar = 0f;
+        foreach (LilyPadVisual visual in visualOptions)
+        {
+            probabilitySoFar += visual.chance;
+            if (randomLilyPadNum < probabilitySoFar)
+            {
+                // Get random lilypad and ripple and instantiate
+                RandomizeLilypad(visual.visualOptions, visual.rippleOptions);
+                break;
+            }
+        }
     }
     protected void RandomizeLilypad(GameObject[] visualOptions, GameObject[] animOptions)
     {
