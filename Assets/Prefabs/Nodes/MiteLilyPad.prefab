@@ -48,7 +48,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MiteNode
   neighbors:
   - {fileID: 0}
-  lilypadAnimationOptions: []
+  lilyPadAnimation: {fileID: 0}
   isFishOnlyNode: 0
   randomizeLook: 1
   visualOptions:
@@ -62,6 +62,11 @@ MonoBehaviour:
     - {fileID: 778177202163916544, guid: 6130ce5d6d8ec1f4ea7b39cbb2574ee0, type: 3}
     chance: 100
   lilyPadForEditor: {fileID: 6021901099116511895}
+  flowerObjects:
+  - {fileID: 4454529139545855700, guid: 029150f6a70d7b1498e2125c67f2b29f, type: 3}
+  - {fileID: 3186797838057285710, guid: e92e31751ba2a3b4c803d3085bec6d6d, type: 3}
+  - {fileID: 2652906407105084690, guid: b5ab14d927d091247af8865fe78a2766, type: 3}
+  chanceOfFlower: 25
   lilyPadMiteVisualOption:
   - visualOptions:
     - {fileID: 1874984096690129939, guid: a911cfeca6dab6f4da770094669d1b45, type: 3}
@@ -72,7 +77,6 @@ MonoBehaviour:
     - {fileID: 867178151341738889, guid: 140c17bcd1eab71458dcfdaeede739e8, type: 3}
     - {fileID: 778177202163916544, guid: 6130ce5d6d8ec1f4ea7b39cbb2574ee0, type: 3}
     chance: 100
-  lilyPadMiteVisualOpt: []
 --- !u!65 &6348424695843552670
 BoxCollider:
   m_ObjectHideFlags: 0

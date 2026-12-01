@@ -17,6 +17,7 @@ public class MiteNode : LilyPadNode
         {
             base.RandomizeLook(lilyPadMiteVisualOption);
         }
+        if (flowerObjects.Length > 0 && chanceOfFlower > 0) { base.AddFlower(); }
     }
 
     protected override void Start()
@@ -39,7 +40,7 @@ public class MiteNode : LilyPadNode
         }
         else
         {
-            RandomizeLook(visualOptions);
+            RandomizeLook(visualOptions, true);
         }
     }
 }

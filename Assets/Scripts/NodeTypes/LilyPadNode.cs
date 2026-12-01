@@ -21,9 +21,9 @@ public class LilyPadNode : BasicNode
     [SerializeField] protected bool randomizeLook = true;
     [SerializeField] protected LilyPadVisual[] visualOptions;
     [SerializeField] protected GameObject lilyPadForEditor;
-    [SerializeField] private GameObject[] flowerObjects;
+    [SerializeField] protected GameObject[] flowerObjects;
     [Tooltip("Assuming we will generate a random number from 0-100, how many times out of 100 do we want this to show up?")]
-    [SerializeField] private float chanceOfFlower;
+    [SerializeField] protected float chanceOfFlower;
     private Transform padTransform;
 
     protected virtual void Awake()
@@ -49,7 +49,7 @@ public class LilyPadNode : BasicNode
     }
 
     // Makes each pad look a little different: notch direction, size and leaf art.
-    protected void RandomizeLook(LilyPadVisual[] visualOptions)
+    protected void RandomizeLook(LilyPadVisual[] visualOptions, bool keepScale = false)
     {
         if (visualOptions.Length < 1) { return; }
         int randomLilyPadNum = Random.Range(0, 100);
@@ -60,17 +60,25 @@ public class LilyPadNode : BasicNode
             if (randomLilyPadNum < probabilitySoFar)
             {
                 // Get random lilypad and ripple and instantiate
-                RandomizeLilypad(visual.visualOptions, visual.rippleOptions);
+                RandomizeLilypad(visual.visualOptions, visual.rippleOptions, keepScale);
                 break;
             }
         }
     }
-    protected void RandomizeLilypad(GameObject[] visualOptions, GameObject[] animOptions)
+    protected void RandomizeLilypad(GameObject[] visualOptions, GameObject[] animOptions, bool keepScale)
     {
         if (visualOptions.Length < 1) { return; }
         int randomLilyPad = Random.Range(0, visualOptions.Length);
         int randomAnimation = Random.Range(0, animOptions.Length);
         GameObject newObject = Instantiate(visualOptions[randomLilyPad], this.gameObject.transform);
+
+        // Keep flower if we already made the lilypad
+        LilyPadAndRipple oldObjects = lilyPadForEditor.GetComponent<LilyPadAndRipple>();
+        Vector3 originalScale = lilyPadForEditor.transform.localScale;
+        if (oldObjects)
+        {
+            oldObjects.FlowerPosition.SetParent(null, true);
+        }
 
         Destroy(lilyPadForEditor);
         lilyPadForEditor = newObject;
@@ -95,7 +103,15 @@ public class LilyPadNode : BasicNode
         padTransform.localEulerAngles = new Vector3(padTransform.localEulerAngles.x, randomRotation, padTransform.localEulerAngles.z);
 
         // +-10% size, relative to the current size.
-        float size = Random.Range(0.9f, 1.1f);
-        padTransform.localScale *= size;
+        if (keepScale)
+        {
+            padTransform.localScale = originalScale;
+            padTransform.localScale *= 1.1f; // Mite pads tend to be a bit larger than normal ones
+        }
+        else
+        {
+            float size = Random.Range(0.9f, 1.1f);
+            padTransform.localScale *= size;
+        }
     }
 }
