@@ -6,9 +6,9 @@ public abstract class BasicNode : MonoBehaviour
     [Tooltip("Fields which change per node.")]
     [SerializeField] private List<BasicNode> neighbors = new();
     public virtual IReadOnlyList<BasicNode> Neighbors => neighbors;
-    [Tooltip("Should be consistent across most objects of this prefab.")]
-    [SerializeField] private GameObject[] lilypadAnimationOptions; // Ripple
-    protected GameObject lilyPadAnimation;
+    [Tooltip("Only required for Nodes which do not inherit from LilyPadNode.")]
+    //[SerializeField] private GameObject[] lilypadAnimationOptions; // Ripple Options
+    [SerializeField] protected GameObject lilyPadAnimation;
     public bool IsOccupied { get { return MaxFrogsOnPad == CurrentFrogsOnPad; } }
     public abstract bool IsTraversable { get; }
     public abstract NodeHazard NodeType { get; }
@@ -21,9 +21,9 @@ public abstract class BasicNode : MonoBehaviour
     {
         CurrentFrogsOnPad = 0;
 
-        if (lilypadAnimationOptions.Length < 1) { return; }
-        int randAnimNum = Random.Range(0, lilypadAnimationOptions.Length);
-        lilyPadAnimation = lilypadAnimationOptions[randAnimNum];
+        //if (lilypadAnimationOptions.Length < 1) { return; }
+        //int randAnimNum = Random.Range(0, lilypadAnimationOptions.Length);
+        //lilyPadAnimation = lilypadAnimationOptions[randAnimNum];
     }
 
     // if node is walkable by current frog, highlight/vfx/etc. glows only for this node
