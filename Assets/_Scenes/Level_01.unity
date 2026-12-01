@@ -6073,8 +6073,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b61dba97a282f54195351631a76ee04, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  eatenFishVideo: {fileID: 32900000, guid: bb031be10f053614ebab1d784c46106f, type: 3}
-  eatenAlligatorVideo: {fileID: 32900000, guid: 7d1f40db3464b31468c287dfb1e3bdd7, type: 3}
+  eatenFishVideo: {fileID: 32900000, guid: eade3c2117bedca48bdb4afe3d4e60cb, type: 3}
+  eatenAlligatorVideo: {fileID: 32900000, guid: 6d7378a1c4743e4499da24150cc0e45a, type: 3}
 --- !u!114 &1248229368
 MonoBehaviour:
   m_ObjectHideFlags: 0
