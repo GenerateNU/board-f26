@@ -49,6 +49,8 @@ MonoBehaviour:
   LilyPad: {fileID: 8256420949336293580}
   RippleOffsets:
   - {fileID: 6554038753902031417}
+  FlowerPosition: {fileID: 0}
+  IsRock: 1
 --- !u!1 &3382231573347302919
 GameObject:
   m_ObjectHideFlags: 0

@@ -80,6 +80,8 @@ MonoBehaviour:
   LilyPad: {fileID: 7441965161274559518}
   RippleOffsets:
   - {fileID: 4529627196310370611}
+  FlowerPosition: {fileID: 0}
+  IsRock: 1
 --- !u!1001 &8187329392229655467
 PrefabInstance:
   m_ObjectHideFlags: 0

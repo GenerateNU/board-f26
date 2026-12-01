@@ -21,11 +21,15 @@ public class LilyPadNode : BasicNode
     [SerializeField] protected bool randomizeLook = true;
     [SerializeField] protected LilyPadVisual[] visualOptions;
     [SerializeField] protected GameObject lilyPadForEditor;
+    [SerializeField] private GameObject[] flowerObjects;
+    [Tooltip("Assuming we will generate a random number from 0-100, how many times out of 100 do we want this to show up?")]
+    [SerializeField] private float chanceOfFlower;
     private Transform padTransform;
 
     protected virtual void Awake()
     {
-        if (randomizeLook) RandomizeLook(visualOptions);
+        if (randomizeLook) { RandomizeLook(visualOptions); }
+        if (flowerObjects.Length > 0 && chanceOfFlower > 0) { AddFlower(); }
     }
 
     public override void CroakUsedOnPad()
@@ -34,6 +38,14 @@ public class LilyPadNode : BasicNode
         {
             flyPickup.RemoveFly();
         }
+    }
+
+    protected void AddFlower()
+    {
+        if (Random.Range(0, 100) > chanceOfFlower) { return; }
+        LilyPadAndRipple flowerOffset = padTransform.GetComponentInChildren<LilyPadAndRipple>();
+        if (flowerOffset.IsRock) { return; }
+        GameObject newObject = Instantiate(flowerObjects[Random.Range(0, flowerObjects.Length)], flowerOffset.FlowerPosition);
     }
 
     // Makes each pad look a little different: notch direction, size and leaf art.
