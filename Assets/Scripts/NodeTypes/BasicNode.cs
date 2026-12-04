@@ -6,8 +6,8 @@ public abstract class BasicNode : MonoBehaviour
     [Tooltip("Fields which change per node.")]
     [SerializeField] private List<BasicNode> neighbors = new();
     public virtual IReadOnlyList<BasicNode> Neighbors => neighbors;
-    [Tooltip("Should be consistent across most objects of this prefab.")]
-    [SerializeField] private GameObject lilypadAnimation;
+    [Tooltip("Only required for Nodes which do not inherit from LilyPadNode.")]
+    [SerializeField] protected GameObject lilyPadAnimation;
     public bool IsOccupied { get { return MaxFrogsOnPad == CurrentFrogsOnPad; } }
     public abstract bool IsTraversable { get; }
     public abstract NodeHazard NodeType { get; }
@@ -25,7 +25,8 @@ public abstract class BasicNode : MonoBehaviour
     // Can make overrides for this if we want different vfx for different node types
     public void Highlight(bool enable)
     {
-        lilypadAnimation.SetActive(enable);
+        if (!lilyPadAnimation) { Debug.Log("no lilypad anim attached"); return; }
+        lilyPadAnimation.SetActive(enable);
     }
 
     // Called by FrogUnit: true at the start of its turn, false when it hops or its turn ends.
@@ -64,8 +65,8 @@ public abstract class BasicNode : MonoBehaviour
         Gizmos.color = Color.black;
         foreach (BasicNode node in Neighbors)
         {
-            // to help with in scene editing not throwing errors at you upon deleting
-            if (node == null) { return; }
+            // to help with in scene editing not throwing errors at you upon deleting
+            if (node == null) { return; }
             if (isFishOnlyNode)
             {
                 Gizmos.color = Color.green;
