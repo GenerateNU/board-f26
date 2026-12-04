@@ -32,7 +32,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1465897295900557766}
-  - {fileID: 4408291689559705859}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6157787907189095142
@@ -49,14 +48,40 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LilyPadNode
   neighbors:
   - {fileID: 0}
-  lilypadAnimation: {fileID: 1734088804619006514}
+  lilyPadAnimation: {fileID: 0}
   isFishOnlyNode: 0
   randomizeLook: 1
-  lilyPadVisualOption:
-  - {fileID: 2513171039760229811, guid: ba6d50e544a3d2646b090cd02c0e2ed7, type: 3}
-  - {fileID: 6421044846311529311, guid: f5c2a3e43b222574ca1fb4eda7d67413, type: 3}
-  - {fileID: 7899911701423019450, guid: b57d3d1608ba2874eb2c5d457fa98e8b, type: 3}
+  visualOptions:
+  - visualOptions:
+    - {fileID: 2513171039760229811, guid: ba6d50e544a3d2646b090cd02c0e2ed7, type: 3}
+    - {fileID: 6421044846311529311, guid: f5c2a3e43b222574ca1fb4eda7d67413, type: 3}
+    - {fileID: 7899911701423019450, guid: b57d3d1608ba2874eb2c5d457fa98e8b, type: 3}
+    rippleOptions:
+    - {fileID: 290846652778729425, guid: 574d8eb107293b745bc628815f2d44f2, type: 3}
+    - {fileID: 867178151341738889, guid: 140c17bcd1eab71458dcfdaeede739e8, type: 3}
+    - {fileID: 778177202163916544, guid: 6130ce5d6d8ec1f4ea7b39cbb2574ee0, type: 3}
+    chance: 90
+  - visualOptions:
+    - {fileID: 8150599781842478901, guid: 8a08fda80cb1f054594f099a4fc0896c, type: 3}
+    rippleOptions:
+    - {fileID: 889877453583395813, guid: e60dea665efcebd4cba1d079a48c3efe, type: 3}
+    chance: 3.4
+  - visualOptions:
+    - {fileID: 5507391174011307899, guid: 1f8b2fe9bcc917c4ebd1fc5bc538000f, type: 3}
+    rippleOptions:
+    - {fileID: 2276396111486022858, guid: a625aaec9a45b5c41a8778812c89df28, type: 3}
+    chance: 3.3
+  - visualOptions:
+    - {fileID: 1667008326192231817, guid: 7606b15f003cdb54695b82e4c0d46c28, type: 3}
+    rippleOptions:
+    - {fileID: 115613018877892889, guid: 84b293a9f18663c44912d221e53dd893, type: 3}
+    chance: 3.3
   lilyPadForEditor: {fileID: 3207975044613371693}
+  flowerObjects:
+  - {fileID: 4454529139545855700, guid: 029150f6a70d7b1498e2125c67f2b29f, type: 3}
+  - {fileID: 3186797838057285710, guid: e92e31751ba2a3b4c803d3085bec6d6d, type: 3}
+  - {fileID: 2652906407105084690, guid: b5ab14d927d091247af8865fe78a2766, type: 3}
+  chanceOfFlower: 20
 --- !u!65 &1213334649782431944
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -191,70 +216,3 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1001 &9045001305554511615
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 7188188502833689486}
-    m_Modifications:
-    - target: {fileID: 4659863511286296572, guid: 4e8dbad7c36e2c347ba51ed3b617f64a, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -0.03
-      objectReference: {fileID: 0}
-    - target: {fileID: 4659863511286296572, guid: 4e8dbad7c36e2c347ba51ed3b617f64a, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.059518814
-      objectReference: {fileID: 0}
-    - target: {fileID: 4659863511286296572, guid: 4e8dbad7c36e2c347ba51ed3b617f64a, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4659863511286296572, guid: 4e8dbad7c36e2c347ba51ed3b617f64a, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 4659863511286296572, guid: 4e8dbad7c36e2c347ba51ed3b617f64a, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 4659863511286296572, guid: 4e8dbad7c36e2c347ba51ed3b617f64a, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4659863511286296572, guid: 4e8dbad7c36e2c347ba51ed3b617f64a, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4659863511286296572, guid: 4e8dbad7c36e2c347ba51ed3b617f64a, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 90
-      objectReference: {fileID: 0}
-    - target: {fileID: 4659863511286296572, guid: 4e8dbad7c36e2c347ba51ed3b617f64a, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4659863511286296572, guid: 4e8dbad7c36e2c347ba51ed3b617f64a, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7320306900359795917, guid: 4e8dbad7c36e2c347ba51ed3b617f64a, type: 3}
-      propertyPath: m_Name
-      value: Ripple
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 4e8dbad7c36e2c347ba51ed3b617f64a, type: 3}
---- !u!1 &1734088804619006514 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7320306900359795917, guid: 4e8dbad7c36e2c347ba51ed3b617f64a, type: 3}
-  m_PrefabInstance: {fileID: 9045001305554511615}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &4408291689559705859 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4659863511286296572, guid: 4e8dbad7c36e2c347ba51ed3b617f64a, type: 3}
-  m_PrefabInstance: {fileID: 9045001305554511615}
-  m_PrefabAsset: {fileID: 0}
