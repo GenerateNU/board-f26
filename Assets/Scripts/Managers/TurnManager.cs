@@ -70,6 +70,7 @@ public class TurnManager : MonoBehaviour
         CurrentPhase == TurnPhase.Enemy ? "Enemy" : "Player " + CurrentPlayerNumber;
 
     public event System.Action OnTurnChanged;
+    public event System.Action OnGameStart;
     public event System.Action<PlayerSlot> OnPlayerAdded;
 
     public event System.Action<PlayerSlot> OnGameEnd;
@@ -110,6 +111,7 @@ public class TurnManager : MonoBehaviour
         UpdateTurnUI();
         Debug.Log("Current Turn: " + CurrentTurnLabel);
         StartCurrentFrogTurn();
+        OnGameStart?.Invoke();
     }
 
     public void AddPlayer()
@@ -206,10 +208,10 @@ public class TurnManager : MonoBehaviour
         if (gameOverScreenPrefab != null)
         {
             GameOverScreen gameOverScreen = Instantiate(gameOverScreenPrefab, transform);
-            if(!won) 
+            if (!won)
             {
                 gameOverScreen.GoToMainMenu();
-            } 
+            }
             else
             {
                 gameOverScreen.Show(won);
