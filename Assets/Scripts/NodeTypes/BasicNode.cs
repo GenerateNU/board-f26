@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic; // List<T> instead of System.Collections.Generic.List<T>
 using UnityEngine;
 
@@ -14,7 +15,17 @@ public abstract class BasicNode : MonoBehaviour
     public virtual int MaxFrogsOnPad { get { return 1; } }
     public virtual int CurrentFrogsOnPad { get; set; }
 
+    [field: SerializeField] public bool HasFly { get; private set; } = false;
+
     [SerializeField] protected bool isFishOnlyNode = false;
+
+    public bool IsFlishOnly
+    {
+        get
+        {
+            return isFishOnlyNode;
+        }
+    }
 
     protected virtual void Start()
     {
