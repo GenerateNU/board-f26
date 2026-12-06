@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 433957326179788125}
   - component: {fileID: 8030016645190283090}
   m_Layer: 0
-  m_Name: Rock05
+  m_Name: MossyRock05
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -78,8 +78,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.1456929, z: -0, w: 0.9893299}
   m_LocalPosition: {x: -0.038, y: 0, z: 0.041}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1.2, y: 1.2, z: 1.2}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 433957326179788125}
   m_LocalEulerAnglesHint: {x: 0, y: 16.755, z: 0}
@@ -94,6 +94,18 @@ PrefabInstance:
     - target: {fileID: 946726740797414240, guid: f0db28f8d70d0ab48885b5b2f4abf6cb, type: 3}
       propertyPath: m_Name
       value: Rock05
+      objectReference: {fileID: 0}
+    - target: {fileID: 1114494343825756364, guid: f0db28f8d70d0ab48885b5b2f4abf6cb, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 300
+      objectReference: {fileID: 0}
+    - target: {fileID: 1114494343825756364, guid: f0db28f8d70d0ab48885b5b2f4abf6cb, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 300
+      objectReference: {fileID: 0}
+    - target: {fileID: 1114494343825756364, guid: f0db28f8d70d0ab48885b5b2f4abf6cb, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 300
       objectReference: {fileID: 0}
     - target: {fileID: 1114494343825756364, guid: f0db28f8d70d0ab48885b5b2f4abf6cb, type: 3}
       propertyPath: m_LocalRotation.w

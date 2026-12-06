@@ -62,7 +62,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6902601245348922221}
   m_Layer: 0
-  m_Name: Ripple2
+  m_Name: Ripple1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -76,13 +76,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3351208217643344557}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.8697801, z: -0, w: 0.4934396}
-  m_LocalPosition: {x: -0.008, y: 0, z: -0.038}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalRotation: {x: -0.010423547, y: -0.98859894, z: -0.016463663, w: 0.14930621}
+  m_LocalPosition: {x: -0.037, y: 0, z: -0.143}
+  m_LocalScale: {x: 1.3, y: 1.3, z: 1.3}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 3171738404639886431}
-  m_LocalEulerAnglesHint: {x: 0, y: -120.866, z: 0}
+  m_LocalEulerAnglesHint: {x: -2.044, y: -162.839, z: 0.9}
 --- !u!1001 &8539276275779542000
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -97,15 +97,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5616691626164494990, guid: 33119f0351c40ee48bc9f8766ee5a280, type: 3}
       propertyPath: m_LocalScale.x
-      value: 180
+      value: 280
       objectReference: {fileID: 0}
     - target: {fileID: 5616691626164494990, guid: 33119f0351c40ee48bc9f8766ee5a280, type: 3}
       propertyPath: m_LocalScale.y
-      value: 180
+      value: 280
       objectReference: {fileID: 0}
     - target: {fileID: 5616691626164494990, guid: 33119f0351c40ee48bc9f8766ee5a280, type: 3}
       propertyPath: m_LocalScale.z
-      value: 180
+      value: 280
       objectReference: {fileID: 0}
     - target: {fileID: 5616691626164494990, guid: 33119f0351c40ee48bc9f8766ee5a280, type: 3}
       propertyPath: m_LocalPosition.x

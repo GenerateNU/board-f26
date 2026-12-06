@@ -78,8 +78,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.24501283, z: -0, w: 0.9695199}
   m_LocalPosition: {x: 0.003, y: 0, z: 0.072}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1.3, y: 1.3, z: 1.3}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 5989525168932862495}
   m_LocalEulerAnglesHint: {x: 0, y: 28.365, z: 0}
@@ -97,15 +97,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2455906094570940025, guid: b701db4fbbb75ce4aa8c4012db3077c0, type: 3}
       propertyPath: m_LocalScale.x
-      value: 45
+      value: 75
       objectReference: {fileID: 0}
     - target: {fileID: 2455906094570940025, guid: b701db4fbbb75ce4aa8c4012db3077c0, type: 3}
       propertyPath: m_LocalScale.y
-      value: 45
+      value: 75
       objectReference: {fileID: 0}
     - target: {fileID: 2455906094570940025, guid: b701db4fbbb75ce4aa8c4012db3077c0, type: 3}
       propertyPath: m_LocalScale.z
-      value: 45
+      value: 75
       objectReference: {fileID: 0}
     - target: {fileID: 2455906094570940025, guid: b701db4fbbb75ce4aa8c4012db3077c0, type: 3}
       propertyPath: m_LocalPosition.x
