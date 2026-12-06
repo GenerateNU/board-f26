@@ -60,42 +60,43 @@ MonoBehaviour:
     - {fileID: 290846652778729425, guid: 574d8eb107293b745bc628815f2d44f2, type: 3}
     - {fileID: 867178151341738889, guid: 140c17bcd1eab71458dcfdaeede739e8, type: 3}
     - {fileID: 778177202163916544, guid: 6130ce5d6d8ec1f4ea7b39cbb2574ee0, type: 3}
-    chance: 0
+    chance: 90
   - visualOptions:
     - {fileID: 1667008326192231817, guid: 7606b15f003cdb54695b82e4c0d46c28, type: 3}
     rippleOptions:
     - {fileID: 115613018877892889, guid: 84b293a9f18663c44912d221e53dd893, type: 3}
-    chance: 0
+    chance: 1
+  - visualOptions:
+    - {fileID: 8308238479199353833, guid: 7577874becbd00348a339c331cb61b1a, type: 3}
+    - {fileID: 3418765365348708439, guid: a5534f46524e9654d9f6f87cb14e2709, type: 3}
+    - {fileID: 2115170049158741311, guid: ddac396a0fc809a4fbded8d55e9a2a0c, type: 3}
+    - {fileID: 458290341174060886, guid: ee815fb3053ad8340943fa0313f0d06c, type: 3}
+    rippleOptions:
+    - {fileID: 2276396111486022858, guid: a625aaec9a45b5c41a8778812c89df28, type: 3}
+    chance: 3
   - visualOptions:
     - {fileID: 8189234162382392688, guid: 69a62c684913f6b4596e841ebe358d48, type: 3}
     rippleOptions:
     - {fileID: 889877453583395813, guid: e60dea665efcebd4cba1d079a48c3efe, type: 3}
-    chance: 0
+    chance: 1
   - visualOptions:
-    - {fileID: 8308238479199353833, guid: 7577874becbd00348a339c331cb61b1a, type: 3}
+    - {fileID: 2577669236406102257, guid: 159cbbe6dc6d93c40b507fb0a6b354cf, type: 3}
+    - {fileID: 6083698626462533718, guid: bd768e3171d60624892bab48e38828ad, type: 3}
+    - {fileID: 1401526635199183928, guid: 6f5524bb9d37e04468f0bb37a3798de7, type: 3}
+    - {fileID: 2666002233009745100, guid: edc40cda501a19d4a868adc1fc256a39, type: 3}
+    - {fileID: 6339264106564532143, guid: b3a2072205e5468449451c9acee08bdf, type: 3}
+    - {fileID: 1531979782045518411, guid: 1565a7a2bb4d8cc4ea67f320e2d9ad07, type: 3}
+    - {fileID: 8401544099761686597, guid: bf3392373b6d9514ea3741d006032606, type: 3}
     rippleOptions:
     - {fileID: 2276396111486022858, guid: a625aaec9a45b5c41a8778812c89df28, type: 3}
-    chance: 0
+    chance: 3
   - visualOptions:
-    - {fileID: 3418765365348708439, guid: a5534f46524e9654d9f6f87cb14e2709, type: 3}
-    rippleOptions:
-    - {fileID: 2276396111486022858, guid: a625aaec9a45b5c41a8778812c89df28, type: 3}
-    chance: 0
-  - visualOptions:
-    - {fileID: 2115170049158741311, guid: ddac396a0fc809a4fbded8d55e9a2a0c, type: 3}
-    rippleOptions:
-    - {fileID: 2276396111486022858, guid: a625aaec9a45b5c41a8778812c89df28, type: 3}
-    chance: 0
-  - visualOptions:
-    - {fileID: 458290341174060886, guid: ee815fb3053ad8340943fa0313f0d06c, type: 3}
-    rippleOptions:
-    - {fileID: 2276396111486022858, guid: a625aaec9a45b5c41a8778812c89df28, type: 3}
-    chance: 0
-  - visualOptions:
+    - {fileID: 5106407250293682628, guid: 7daa0334035ba7748a9666b79cf683ce, type: 3}
     - {fileID: 3625823275042306949, guid: 7f64e2e7d07b61d44b5a0bdefa4e2697, type: 3}
+    - {fileID: 3430333943491576702, guid: 0bebc538b25ff4c4a90c393d37bc28a1, type: 3}
     rippleOptions:
     - {fileID: 889877453583395813, guid: e60dea665efcebd4cba1d079a48c3efe, type: 3}
-    chance: 100
+    chance: 2
   lilyPadForEditor: {fileID: 3207975044613371693}
   flowerObjects:
   - {fileID: 4454529139545855700, guid: 029150f6a70d7b1498e2125c67f2b29f, type: 3}
