@@ -38,8 +38,7 @@ public class TurnManager : MonoBehaviour
     [SerializeField, Range(MinPlayers, MaxPlayers)] private int startingPlayers = MinPlayers;
 
     [Header("UI")]
-    [Tooltip("TextMeshPro text that shows whose turn it is.")]
-    [SerializeField] private TMP_Text turnText;
+    [SerializeField] private EndTurnButton turnIndicator;
     [Tooltip("Optional: the Add Player button. It greys out once the game is full.")]
     [SerializeField] private Button addPlayerButton;
 
@@ -70,7 +69,6 @@ public class TurnManager : MonoBehaviour
         CurrentPhase == TurnPhase.Enemy ? "Enemy" : "Player " + CurrentPlayerNumber;
 
     public event System.Action OnTurnChanged;
-    public event System.Action OnGameStart;
     public event System.Action<PlayerSlot> OnPlayerAdded;
 
     public event System.Action<PlayerSlot> OnGameEnd;
@@ -108,10 +106,9 @@ public class TurnManager : MonoBehaviour
         _currentPlayerIndex = _startingPlayerIndex;
         _started = true;
 
-        UpdateTurnUI();
+        turnIndicator.UpdateButtonLocation();
         Debug.Log("Current Turn: " + CurrentTurnLabel);
         StartCurrentFrogTurn();
-        OnGameStart?.Invoke();
     }
 
     public void AddPlayer()
@@ -265,7 +262,6 @@ public class TurnManager : MonoBehaviour
 
         Debug.Log("Current Turn: " + CurrentTurnLabel);
 
-        UpdateTurnUI();
         StartCurrentFrogTurn();
         OnTurnChanged?.Invoke();
     }
@@ -301,11 +297,5 @@ public class TurnManager : MonoBehaviour
     private void StartCurrentFrogTurn()
     {
         GetCurrentFrog()?.StartTurn();
-    }
-
-    private void UpdateTurnUI()
-    {
-        if (turnText == null) return;
-        turnText.text = CurrentTurnLabel + "'s Turn";
     }
 }

@@ -11,16 +11,16 @@ public class EndTurnButton : MonoBehaviour
     void Start()
     {
         TurnManager.Instance.OnTurnChanged += UpdateButtonLocation;
-        TurnManager.Instance.OnGameStart += UpdateButtonLocation;
     }
 
-    private void UpdateButtonLocation()
+    public void UpdateButtonLocation()
     {
         SetButtonLocation(TurnManager.Instance.CurrentPlayerNumber);
     }
 
     private void SetButtonLocation(int player)
     {
+        Debug.Log(player);
         //Enemy turn
         if (player - 1 < 0)
         {
