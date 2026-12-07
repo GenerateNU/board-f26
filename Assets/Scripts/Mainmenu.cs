@@ -26,6 +26,11 @@ public class MainMenu : MonoBehaviour
         ShowOnly(playerSelectPanel);
     }
 
+    public void OnMainMenuPressed()
+    {
+        LevelProgression.GoToMainMenu();
+    }
+
     // HOW TO PLAY button
     public void OnHowToPlayPressed() => ShowOnly(howToPlayPanel);
 
