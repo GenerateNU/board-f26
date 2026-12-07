@@ -5457,6 +5457,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3273927560889615174, guid: e1960d196e05dcb4eb3e461cba1455cb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.13
+      objectReference: {fileID: 0}
     - target: {fileID: 4830008500480045123, guid: e1960d196e05dcb4eb3e461cba1455cb, type: 3}
       propertyPath: m_Name
       value: Turtle
@@ -5493,6 +5497,10 @@ PrefabInstance:
       propertyPath: 'secondaryNeighbors.Array.data[0]'
       value: 
       objectReference: {fileID: 1140486969}
+    - target: {fileID: 6926756614063986918, guid: e1960d196e05dcb4eb3e461cba1455cb, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11733,6 +11741,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3273927560889615174, guid: e1960d196e05dcb4eb3e461cba1455cb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.13
+      objectReference: {fileID: 0}
     - target: {fileID: 4830008500480045123, guid: e1960d196e05dcb4eb3e461cba1455cb, type: 3}
       propertyPath: m_Name
       value: Turtle (1)
@@ -11765,6 +11777,10 @@ PrefabInstance:
       propertyPath: 'secondaryNeighbors.Array.data[0]'
       value: 
       objectReference: {fileID: 1864340377}
+    - target: {fileID: 6926756614063986918, guid: e1960d196e05dcb4eb3e461cba1455cb, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11940,6 +11956,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3273927560889615174, guid: e1960d196e05dcb4eb3e461cba1455cb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.57
+      objectReference: {fileID: 0}
     - target: {fileID: 4830008500480045123, guid: e1960d196e05dcb4eb3e461cba1455cb, type: 3}
       propertyPath: m_Name
       value: Turtle (2)
@@ -11968,6 +11988,10 @@ PrefabInstance:
       propertyPath: 'secondaryNeighbors.Array.data[0]'
       value: 
       objectReference: {fileID: 1410939970}
+    - target: {fileID: 6926756614063986918, guid: e1960d196e05dcb4eb3e461cba1455cb, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
