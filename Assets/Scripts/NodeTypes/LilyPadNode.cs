@@ -111,7 +111,7 @@ public class LilyPadNode : BasicNode
             {
                 // Mite pads tend to be a bit larger than normal ones
                 // Enlarge lilypad slightly to make sure flower does not fall off
-                padTransform.localScale *= 1.1f;
+                padTransform.localScale *= 1.05f;
             }
         }
         else
