@@ -47,8 +47,12 @@ public class TurtleNode : LilyPadNode
 
         if (_isAtSecondarySpot)
         {
+            // Don't carry anyone backwards, wait here until the frog hops off.
+            if (HasFrogOnBack()) return;
+
             MoveTo(_primaryPosition);
             _isAtSecondarySpot = false;
+            _isAwake = false; // needs another croak to carry someone again
             return;
         }
 
@@ -63,6 +67,44 @@ public class TurtleNode : LilyPadNode
         MoveTo(secondarySpot.position);
         _isAtSecondarySpot = true;
     }
+
+    // is design supposed to "croak again to ride back"):
+    // The turtle only moves after a croak, in either direction, one trip per croak.
+    // If it's left empty at the secondary spot, it swims home by itself.
+    /*
+    public void DoTurtleTurn()
+    {
+        // Empty turtle stuck at the far side: swim home so others can use it.
+        if (_isAtSecondarySpot && !HasFrogOnBack())
+        {
+            MoveTo(_primaryPosition);
+            _isAtSecondarySpot = false;
+            _isAwake = false;
+            return;
+        }
+
+        // Only carries a frog when someone croaked on it.
+        if (!_isAwake || !HasFrogOnBack()) return;
+
+        if (_isAtSecondarySpot)
+        {
+            MoveTo(_primaryPosition);       // croaked again: carry back
+            _isAtSecondarySpot = false;
+        }
+        else
+        {
+            if (secondarySpot == null)
+            {
+                Debug.LogWarning($"{name} has no secondary turtle spot assigned.", this);
+                return;
+            }
+            MoveTo(secondarySpot.position); // carry across
+            _isAtSecondarySpot = true;
+        }
+
+        _isAwake = false; // one trip per croak
+    }
+    */
 
     private bool HasFrogOnBack()
     {

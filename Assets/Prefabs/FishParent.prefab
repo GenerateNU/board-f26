@@ -27,8 +27,8 @@ Transform:
   m_GameObject: {fileID: 5436114697850537533}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.74, y: -4.5, z: -6.89}
-  m_LocalScale: {x: 0.3, y: 0.3, z: 0.3}
+  m_LocalPosition: {x: 1.74, y: -1.71, z: -6.89}
+  m_LocalScale: {x: 0.395978, y: 0.395978, z: 0.395978}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 2039518449969199978}
@@ -50,6 +50,7 @@ MonoBehaviour:
   swimSpeed: 1
   lilyPadsPerOddTurn: 1
   lilyPadsPerEvenTurn: 2
+  lilyPadsWhenCroaked: 1
 --- !u!65 &7304425539747703850
 BoxCollider:
   m_ObjectHideFlags: 0
