@@ -7,8 +7,8 @@ public class FlySpawn : MonoBehaviour
     [SerializeField] GameObject FlyPrefab;
     public int spawnFlies = 2;
 
-    //private List<GameObject> temp;
-    private List<GameObject> temp = new List<GameObject>();
+    private List<GameObject> temp;
+    //private List<GameObject> temp = new List<GameObject>();
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
