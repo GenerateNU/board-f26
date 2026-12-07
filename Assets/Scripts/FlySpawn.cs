@@ -9,6 +9,8 @@ public class FlySpawn : MonoBehaviour
 
     private List<GameObject> temp;
 
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -20,6 +22,18 @@ public class FlySpawn : MonoBehaviour
         {
             Debug.LogWarning("Fly Prefab Field is Empty");
         }
+    }
+
+    [ContextMenu("log temp")]
+    void logTemp()
+    {
+        Debug.Log(temp.Count);
+    }
+
+    [ContextMenu("clear")]
+    void clear()
+    {
+        temp.Clear();
     }
 
     [ContextMenu("spawn flies")]
