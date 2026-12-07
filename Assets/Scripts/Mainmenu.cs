@@ -1,11 +1,7 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class MainMenu : MonoBehaviour
 {
-    [Tooltip("Exact name of the level scene (must be in Build Settings).")]
-    [SerializeField] private string levelSceneName = "Level_01";
-
     [Header("Panels")]
     [Tooltip("Optional: the 2/3 player buttons. If empty, PLAY starts with 2 players.")]
     [SerializeField] private GameObject playerSelectPanel;
@@ -30,6 +26,11 @@ public class MainMenu : MonoBehaviour
         ShowOnly(playerSelectPanel);
     }
 
+    public void OnMainMenuPressed()
+    {
+        LevelProgression.GoToMainMenu();
+    }
+
     // HOW TO PLAY button
     public void OnHowToPlayPressed() => ShowOnly(howToPlayPanel);
 
@@ -40,12 +41,11 @@ public class MainMenu : MonoBehaviour
     public void CloseAllPanels() => ShowOnly(null);
 
     // 2 / 3 Player
-
     public void SelectPlayers(int count)
     {
         GameSettings.PlayerCount = Mathf.Clamp(count, TurnManager.MinPlayers, TurnManager.MaxPlayers);
-        Debug.Log($"Starting {levelSceneName} with {GameSettings.PlayerCount} player(s).");
-        SceneManager.LoadScene(levelSceneName);
+        Debug.Log($"Starting a run with {GameSettings.PlayerCount} player(s).");
+        LevelProgression.StartRun(); // always starts on Level 3, then random unplayed levels
     }
 
     private void ShowOnly(GameObject panel)
@@ -54,5 +54,4 @@ public class MainMenu : MonoBehaviour
         if (howToPlayPanel != null) howToPlayPanel.SetActive(panel == howToPlayPanel);
         if (settingsPanel != null) settingsPanel.SetActive(panel == settingsPanel);
     }
-
 }
