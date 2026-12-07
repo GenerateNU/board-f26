@@ -1714,6 +1714,10 @@ PrefabInstance:
       propertyPath: 'neighbors.Array.data[3]'
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 6157787907189095142, guid: 668397bd5bcb7784482b17d8e4c5eeda, type: 3}
+      propertyPath: <isStartOrEnd>k__BackingField
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7188188502833689486, guid: 668397bd5bcb7784482b17d8e4c5eeda, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.8923401
@@ -2962,6 +2966,10 @@ PrefabInstance:
       propertyPath: 'neighbors.Array.data[5]'
       value: 
       objectReference: {fileID: 1986266690}
+    - target: {fileID: 6694019064585877042, guid: b76d01bac4def29479cc2981348caf90, type: 3}
+      propertyPath: <isStartOrEnd>k__BackingField
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6941381372463450371, guid: b76d01bac4def29479cc2981348caf90, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.58
@@ -7630,6 +7638,10 @@ PrefabInstance:
       value: LilyPad (2)
       objectReference: {fileID: 0}
     - target: {fileID: 6157787907189095142, guid: 668397bd5bcb7784482b17d8e4c5eeda, type: 3}
+      propertyPath: isFishOnlyNode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6157787907189095142, guid: 668397bd5bcb7784482b17d8e4c5eeda, type: 3}
       propertyPath: neighbors.Array.size
       value: 2
       objectReference: {fileID: 0}
@@ -7648,6 +7660,10 @@ PrefabInstance:
     - target: {fileID: 6157787907189095142, guid: 668397bd5bcb7784482b17d8e4c5eeda, type: 3}
       propertyPath: 'neighbors.Array.data[3]'
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6157787907189095142, guid: 668397bd5bcb7784482b17d8e4c5eeda, type: 3}
+      propertyPath: <isStartOrEnd>k__BackingField
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7188188502833689486, guid: 668397bd5bcb7784482b17d8e4c5eeda, type: 3}
       propertyPath: m_LocalPosition.x
@@ -10449,6 +10465,10 @@ PrefabInstance:
       propertyPath: 'neighbors.Array.data[2]'
       value: 
       objectReference: {fileID: 1019483118}
+    - target: {fileID: 6157787907189095142, guid: 668397bd5bcb7784482b17d8e4c5eeda, type: 3}
+      propertyPath: <isStartOrEnd>k__BackingField
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7188188502833689486, guid: 668397bd5bcb7784482b17d8e4c5eeda, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.54
@@ -12761,6 +12781,10 @@ PrefabInstance:
     - target: {fileID: 6157787907189095142, guid: 668397bd5bcb7784482b17d8e4c5eeda, type: 3}
       propertyPath: 'neighbors.Array.data[3]'
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6157787907189095142, guid: 668397bd5bcb7784482b17d8e4c5eeda, type: 3}
+      propertyPath: <isStartOrEnd>k__BackingField
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7188188502833689486, guid: 668397bd5bcb7784482b17d8e4c5eeda, type: 3}
       propertyPath: m_LocalPosition.x
