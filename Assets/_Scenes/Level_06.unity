@@ -6032,10 +6032,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1102229816}
     m_Modifications:
-    - target: {fileID: 617587384296114603, guid: 6e32a523735b75d4f8adf1dfc9879306, type: 3}
-      propertyPath: spawnFlies
-      value: 2
-      objectReference: {fileID: 0}
     - target: {fileID: 4675219427189970762, guid: 6e32a523735b75d4f8adf1dfc9879306, type: 3}
       propertyPath: m_Name
       value: FlySpawn
