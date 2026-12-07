@@ -8,7 +8,6 @@ public class FlySpawn : MonoBehaviour
     public int spawnFlies = 2;
 
     private List<GameObject> temp;
-    //private List<GameObject> temp = new List<GameObject>();
 
 
 
