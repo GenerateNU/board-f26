@@ -17,6 +17,10 @@ public abstract class BasicNode : MonoBehaviour
 
     [field: SerializeField] public bool HasFly { get; private set; } = false;
 
+    [field: SerializeField] public bool isStartOrEnd { get; private set; } = false;
+
+    public void setHasFly(bool set) => HasFly = set;
+
     [SerializeField] protected bool isFishOnlyNode = false;
 
     public bool IsFlishOnly
