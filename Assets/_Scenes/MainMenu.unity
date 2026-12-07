@@ -622,7 +622,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!224 &1508607103 stripped
+--- !u!224 &1809266191 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 27038596584670077, guid: 6528e7f84f6703f4dbba1f34a10e07eb, type: 3}
   m_PrefabInstance: {fileID: 7889062820745526023}
@@ -721,7 +721,7 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1508607103}
+  - {fileID: 1809266191}
   - {fileID: 989986641}
   - {fileID: 268379540}
   m_Father: {fileID: 0}
