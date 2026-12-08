@@ -2897,6 +2897,10 @@ PrefabInstance:
       propertyPath: handler
       value: 
       objectReference: {fileID: 1497426000}
+    - target: {fileID: 8791647458519194070, guid: 9fab6a429bce38249b663b10e30533d7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9076183374305405266, guid: 9fab6a429bce38249b663b10e30533d7, type: 3}
       propertyPath: m_IsActive
       value: 1

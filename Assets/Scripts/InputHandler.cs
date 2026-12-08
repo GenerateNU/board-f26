@@ -30,7 +30,8 @@ public class InputHandler : MonoBehaviour
     [Tooltip("ON: Board hardware (finger touches + game pieces). OFF: mouse / regular touchscreen + on-screen buttons.")]
 
     public bool InAnimation => _inAnimation;
-    public bool IsInputBlocked => _preventInputMidAnimation && _inAnimation;
+    public bool IsInputBlocked => (_preventInputMidAnimation && _inAnimation) || BlockAnimationSettings;
+    public bool BlockAnimationSettings = false;
 
     [SerializeField] GlyphActionPair[] GlyphActionPairs;
     [SerializeField] private GameObject debugButtonsForMouse;
