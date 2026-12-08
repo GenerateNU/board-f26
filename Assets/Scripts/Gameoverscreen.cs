@@ -36,8 +36,8 @@ public class GameOverScreen : MonoBehaviour
 
         gameObject.SetActive(true);
 
-        //if (won && !finishedEverything && autoAdvanceOnWin)
-        //    StartCoroutine(AutoAdvance());
+        if (won && !finishedEverything && autoAdvanceOnWin)
+            StartCoroutine(AutoAdvance());
     }
 
     private IEnumerator AutoAdvance()

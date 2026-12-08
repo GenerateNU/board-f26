@@ -271,6 +271,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 6178494385404352344, guid: e617e6c48146e28409fdbaaee72c516c, type: 3}
+      propertyPath: resultsScreen
+      value: 
+      objectReference: {fileID: 966788823}
+    - target: {fileID: 6178494385404352344, guid: e617e6c48146e28409fdbaaee72c516c, type: 3}
       propertyPath: turnIndicator
       value: 
       objectReference: {fileID: 929959529}
@@ -3042,6 +3046,17 @@ Transform:
   - {fileID: 764223367}
   m_Father: {fileID: 749729763}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &966788823 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5280349058932245411, guid: 9fab6a429bce38249b663b10e30533d7, type: 3}
+  m_PrefabInstance: {fileID: 929959527}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e38115e3187e3b4bb5895b85489baa5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ResultsScreen
 --- !u!1001 &1006346416
 PrefabInstance:
   m_ObjectHideFlags: 0
