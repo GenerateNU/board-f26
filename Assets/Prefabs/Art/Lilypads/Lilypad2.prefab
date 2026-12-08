@@ -146,7 +146,7 @@ Transform:
   m_GameObject: {fileID: 4953213946775785180}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.076, y: 0.2, z: 0.076}
+  m_LocalPosition: {x: 0.076, y: 0, z: 0.076}
   m_LocalScale: {x: 0.35, y: 0.35, z: 0.35}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -239,6 +239,7 @@ MonoBehaviour:
   - {fileID: 8838842266948062162}
   FlowerPosition: {fileID: 2274940258606910145}
   IsRock: 0
+  FlowerSpawned: 0
 --- !u!1 &7050123111445956187
 GameObject:
   m_ObjectHideFlags: 0

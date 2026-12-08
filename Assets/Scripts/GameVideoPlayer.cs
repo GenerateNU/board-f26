@@ -6,6 +6,7 @@ public class VideoPlayer : MonoBehaviour
     public static VideoPlayer Instance;
     public enum VideoType { EatenFish, EatenAlligator, FishStart, GameLoss }
     public bool isVideoOpen { get; private set; }
+    public bool videoCancelled { get; private set; }
     [SerializeField] private UnityEngine.Video.VideoClip eatenFishVideo;
     [SerializeField] private UnityEngine.Video.VideoClip eatenAlligatorVideo;
     [SerializeField] private UnityEngine.Video.VideoClip fishStartVideo;
@@ -27,6 +28,7 @@ public class VideoPlayer : MonoBehaviour
 
     public async Task PlayVideo(VideoType type)
     {
+        videoCancelled = false;
         var videoPlayer = GetComponent<UnityEngine.Video.VideoPlayer>();
         videoPlayer.frame = 0;
         switch(type)
@@ -47,10 +49,23 @@ public class VideoPlayer : MonoBehaviour
         gameObject.GetComponent<UnityEngine.UI.RawImage>().enabled = true;
         videoPlayer.Play();
         isVideoOpen = true;
-        while(videoPlayer.isPlaying)
+        while((videoPlayer.isPlaying || !videoPlayer.isPrepared) && !videoCancelled)
         {
             await Awaitable.WaitForSecondsAsync(0.1f);
         }   
+
+        if (!videoCancelled)
+        {
+            switch(type)
+            {
+            case VideoType.FishStart:
+                StopVideo();
+                break;
+            case VideoType.GameLoss:
+                StopVideo();
+                break;
+            }
+        }
     }
 
     private void StopVideo()
@@ -65,5 +80,6 @@ public class VideoPlayer : MonoBehaviour
         RenderTexture.active = null;
         videoPlayer.frame = 0;
         Debug.Log("Stopping video");
+        videoCancelled = true;
     }
 }

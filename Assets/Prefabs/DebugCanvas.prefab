@@ -2327,6 +2327,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   eatenFishVideo: {fileID: 32900000, guid: b9e21446bdf3baf47a1a807cd6db56b4, type: 3}
   eatenAlligatorVideo: {fileID: 32900000, guid: 08cea411a7df1014ba7047eee77b499c, type: 3}
+  fishStartVideo: {fileID: 32900000, guid: 40f3a3d0625462d4fa3c9c3572080f00, type: 3}
+  gameLossVideo: {fileID: 32900000, guid: 8109aea036057cb45b3d28d49ab98a51, type: 3}
 --- !u!114 &452088112879760332
 MonoBehaviour:
   m_ObjectHideFlags: 0
