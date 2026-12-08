@@ -31,6 +31,12 @@ public abstract class BasicNode : MonoBehaviour
         }
     }
 
+    public bool Equals(BasicNode other)
+    {
+        if (other == null) return false;
+        return this.transform == other.transform;
+    }
+
     protected virtual void Start()
     {
         CurrentFrogsOnPad = 0;

@@ -49,6 +49,12 @@ public class FlySpawn : MonoBehaviour
             int pick = Random.Range(0, AllNodes.Count);
             GameObject fly = Instantiate(FlyPrefab,
                 AllNodes[pick].transform.position, AllNodes[pick].transform.rotation, AllNodes[pick].transform);
+            FlyPickup pickup;
+            fly.TryGetComponent<FlyPickup>(out pickup);
+            if (pickup)
+            {
+                pickup.setFlyNode(AllNodes[pick]);
+            }
             AllNodes[pick].setHasFly(true);
             temp.Add(fly);
             AllNodes.RemoveAt(pick);
