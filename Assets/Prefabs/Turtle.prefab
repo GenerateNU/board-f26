@@ -198,10 +198,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TurtleNode
   neighbors: []
   lilyPadAnimation: {fileID: 6020063359788487493}
+  <HasFly>k__BackingField: 0
+  <isStartOrEnd>k__BackingField: 0
   isFishOnlyNode: 0
   randomizeLook: 0
   visualOptions: []
   lilyPadForEditor: {fileID: 0}
+  flowerObjects: []
+  chanceOfFlower: 0
+  isStartingPad: 0
   secondarySpot: {fileID: 3273927560889615174}
   primaryNeighbors:
   - {fileID: 0}
@@ -289,7 +294,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8837705455345761856, guid: 36b563cafb69b95499405d4858f7a1fb, type: 3}
       propertyPath: m_LocalScale.x
-      value: 19.559134
+      value: 25
       objectReference: {fileID: 0}
     - target: {fileID: 8837705455345761856, guid: 36b563cafb69b95499405d4858f7a1fb, type: 3}
       propertyPath: m_LocalScale.y
@@ -363,15 +368,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8837705455345761856, guid: 36b563cafb69b95499405d4858f7a1fb, type: 3}
       propertyPath: m_LocalScale.x
-      value: 20
+      value: 25
       objectReference: {fileID: 0}
     - target: {fileID: 8837705455345761856, guid: 36b563cafb69b95499405d4858f7a1fb, type: 3}
       propertyPath: m_LocalScale.y
-      value: 37.34617
+      value: 46.68271
       objectReference: {fileID: 0}
     - target: {fileID: 8837705455345761856, guid: 36b563cafb69b95499405d4858f7a1fb, type: 3}
       propertyPath: m_LocalScale.z
-      value: 25.793812
+      value: 32.242264
       objectReference: {fileID: 0}
     - target: {fileID: 8837705455345761856, guid: 36b563cafb69b95499405d4858f7a1fb, type: 3}
       propertyPath: m_LocalPosition.x

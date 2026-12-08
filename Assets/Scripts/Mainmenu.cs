@@ -26,6 +26,11 @@ public class MainMenu : MonoBehaviour
         ShowOnly(playerSelectPanel);
     }
 
+    public void OnPlayAgainPressed()
+    {
+        SelectPlayers(TurnManager.Instance.PlayerCount);
+    }
+
     public void OnMainMenuPressed()
     {
         LevelProgression.GoToMainMenu();

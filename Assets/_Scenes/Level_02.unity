@@ -1529,6 +1529,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlyPickup
   flyVisual: {fileID: 0}
+  flyOrangeMaterial: {fileID: 0}
+  flyPurpleMaterial: {fileID: 0}
+  flyObject: {fileID: 0}
 --- !u!1 &642227012
 GameObject:
   m_ObjectHideFlags: 0
@@ -1554,7 +1557,7 @@ Transform:
   m_GameObject: {fileID: 642227012}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -0.85999966}
+  m_LocalPosition: {x: 0, y: 2, z: -0.85999966}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2170,6 +2173,17 @@ Transform:
   - {fileID: 386205839}
   m_Father: {fileID: 667774590}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &921093455 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5280349058932245411, guid: 9fab6a429bce38249b663b10e30533d7, type: 3}
+  m_PrefabInstance: {fileID: 679807308}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e38115e3187e3b4bb5895b85489baa5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ResultsScreen
 --- !u!1001 &939755654
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3748,6 +3762,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 6178494385404352344, guid: e617e6c48146e28409fdbaaee72c516c, type: 3}
+      propertyPath: resultsScreen
+      value: 
+      objectReference: {fileID: 921093455}
+    - target: {fileID: 6178494385404352344, guid: e617e6c48146e28409fdbaaee72c516c, type: 3}
       propertyPath: turnIndicator
       value: 
       objectReference: {fileID: 1653031335}
@@ -4136,6 +4154,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlyPickup
   flyVisual: {fileID: 0}
+  flyOrangeMaterial: {fileID: 0}
+  flyPurpleMaterial: {fileID: 0}
+  flyObject: {fileID: 0}
 --- !u!114 &1447412825 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2777285237410242456, guid: 9fab6a429bce38249b663b10e30533d7, type: 3}
@@ -5035,6 +5056,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlyPickup
   flyVisual: {fileID: 0}
+  flyOrangeMaterial: {fileID: 0}
+  flyPurpleMaterial: {fileID: 0}
+  flyObject: {fileID: 0}
 --- !u!114 &1697865316 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3722424290851221768, guid: b9ea6b690fcd7ac458b40c396d43d2ee, type: 3}

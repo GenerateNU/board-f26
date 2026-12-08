@@ -485,6 +485,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlyPickup
   flyVisual: {fileID: 0}
+  flyOrangeMaterial: {fileID: 0}
+  flyPurpleMaterial: {fileID: 0}
+  flyObject: {fileID: 0}
 --- !u!1 &103056303
 GameObject:
   m_ObjectHideFlags: 0
@@ -1442,6 +1445,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2934192894951701430, guid: abeda574d70dc2845ad01b94b97db97e, type: 3}
   m_PrefabInstance: {fileID: 347250934}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &349354357 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5280349058932245411, guid: 9fab6a429bce38249b663b10e30533d7, type: 3}
+  m_PrefabInstance: {fileID: 679807308}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e38115e3187e3b4bb5895b85489baa5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ResultsScreen
 --- !u!1001 &357777896
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2816,7 +2830,7 @@ Transform:
   m_GameObject: {fileID: 642227012}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 2, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -3665,6 +3679,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlyPickup
   flyVisual: {fileID: 0}
+  flyOrangeMaterial: {fileID: 0}
+  flyPurpleMaterial: {fileID: 0}
+  flyObject: {fileID: 0}
 --- !u!1001 &781362811
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5867,6 +5884,10 @@ PrefabInstance:
       propertyPath: turnText
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 6178494385404352344, guid: e617e6c48146e28409fdbaaee72c516c, type: 3}
+      propertyPath: resultsScreen
+      value: 
+      objectReference: {fileID: 349354357}
     - target: {fileID: 6178494385404352344, guid: e617e6c48146e28409fdbaaee72c516c, type: 3}
       propertyPath: turnIndicator
       value: 
