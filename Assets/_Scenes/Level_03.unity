@@ -5034,6 +5034,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -80
       objectReference: {fileID: 0}
+    - target: {fileID: 3503217246255923730, guid: 9fab6a429bce38249b663b10e30533d7, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3813768889150808577, guid: 9fab6a429bce38249b663b10e30533d7, type: 3}
       propertyPath: frog
       value: 
@@ -5102,6 +5106,10 @@ PrefabInstance:
       propertyPath: handler
       value: 
       objectReference: {fileID: 1497426000}
+    - target: {fileID: 9076183374305405266, guid: 9fab6a429bce38249b663b10e30533d7, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

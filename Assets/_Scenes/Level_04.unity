@@ -3176,6 +3176,10 @@ PrefabInstance:
       propertyPath: handler
       value: 
       objectReference: {fileID: 1497426000}
+    - target: {fileID: 3503217246255923730, guid: 9fab6a429bce38249b663b10e30533d7, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3813768889150808577, guid: 9fab6a429bce38249b663b10e30533d7, type: 3}
       propertyPath: frog
       value: 
@@ -3232,6 +3236,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: DebugCanvas
       objectReference: {fileID: 0}
+    - target: {fileID: 7209951608567927411, guid: 9fab6a429bce38249b663b10e30533d7, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8139832085122240732, guid: 9fab6a429bce38249b663b10e30533d7, type: 3}
       propertyPath: frog
       value: 
@@ -3240,6 +3248,10 @@ PrefabInstance:
       propertyPath: handler
       value: 
       objectReference: {fileID: 1497426000}
+    - target: {fileID: 9076183374305405266, guid: 9fab6a429bce38249b663b10e30533d7, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5848,6 +5860,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Managers
       objectReference: {fileID: 0}
+    - target: {fileID: 1331968581431996495, guid: e617e6c48146e28409fdbaaee72c516c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1842957497017171990, guid: e617e6c48146e28409fdbaaee72c516c, type: 3}
       propertyPath: BGMLoop
       value: 
@@ -8057,6 +8073,10 @@ PrefabInstance:
     - target: {fileID: 3296762940072127986, guid: 9e16eea08782fa04e840881451e97294, type: 3}
       propertyPath: m_Name
       value: DeviceInputManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 3296762940072127986, guid: 9e16eea08782fa04e840881451e97294, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6256126157774346971, guid: 9e16eea08782fa04e840881451e97294, type: 3}
       propertyPath: m_LocalPosition.x

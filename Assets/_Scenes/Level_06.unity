@@ -230,6 +230,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Managers
       objectReference: {fileID: 0}
+    - target: {fileID: 1331968581431996495, guid: e617e6c48146e28409fdbaaee72c516c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1842957497017171990, guid: e617e6c48146e28409fdbaaee72c516c, type: 3}
       propertyPath: BGMLoop
       value: 
@@ -310,10 +314,6 @@ PrefabInstance:
       propertyPath: debugButtonsForMouse
       value: 
       objectReference: {fileID: 929959530}
-    - target: {fileID: 5411670380741070961, guid: e617e6c48146e28409fdbaaee72c516c, type: 3}
-      propertyPath: GlyphActionPairs.Array.data[1].id
-      value: 4
-      objectReference: {fileID: 0}
     - target: {fileID: 6178494385404352344, guid: e617e6c48146e28409fdbaaee72c516c, type: 3}
       propertyPath: turnText
       value: 
@@ -2960,6 +2960,10 @@ PrefabInstance:
       propertyPath: handler
       value: 
       objectReference: {fileID: 53289055}
+    - target: {fileID: 3503217246255923730, guid: 9fab6a429bce38249b663b10e30533d7, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3813768889150808577, guid: 9fab6a429bce38249b663b10e30533d7, type: 3}
       propertyPath: frog
       value: 
@@ -3024,6 +3028,10 @@ PrefabInstance:
       propertyPath: handler
       value: 
       objectReference: {fileID: 53289055}
+    - target: {fileID: 9076183374305405266, guid: 9fab6a429bce38249b663b10e30533d7, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -51,9 +51,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TurnManager
   startingPlayers: 2
-  turnText: {fileID: 0}
+  turnIndicator: {fileID: 0}
   addPlayerButton: {fileID: 0}
   gameOverScreenPrefab: {fileID: 0}
+  resultsScreen: {fileID: 0}
 --- !u!114 &5411670380741070961
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -71,10 +72,11 @@ MonoBehaviour:
   _clickActionName: Attack
   _preventInputMidAnimation: 1
   _enableSpaceToAdvance: 1
+  BlockAnimationSettings: 0
   GlyphActionPairs:
   - id: 0
     action: 0
-  - id: 1
+  - id: 4
     action: 1
   - id: 2
     action: 2
@@ -131,11 +133,13 @@ MonoBehaviour:
   fishMove2SFX: {fileID: 8300000, guid: f87ae60dc18c8524588d178b8a3aeeb4, type: 3}
   alliWokeSFX: {fileID: 8300000, guid: 8e9322e4412987345874f9e2b1e33fb5, type: 3}
   alliSleepSFX: {fileID: 8300000, guid: 8e9322e4412987345874f9e2b1e33fb5, type: 3}
+  alliEatSFX: {fileID: 0}
   flyCollectSFX: {fileID: 8300000, guid: 9a45bef0dd5353049b28ea23152ef2b8, type: 3}
   flyScaredSFX: {fileID: 8300000, guid: 122329b866a69444a855c28bd391f7ff, type: 3}
   turtleMoveSFX: {fileID: 8300000, guid: dfffca2c400aa434baddca652c661434, type: 3}
   turtleWakeSFX: {fileID: 8300000, guid: dfffca2c400aa434baddca652c661434, type: 3}
   buttonClickSound: {fileID: 8300000, guid: 2035bdadc5e68394ca4c07468c5b08e2, type: 3}
+  buttonClickSoundBack: {fileID: 0}
   turnChangeSound: {fileID: 8300000, guid: dfffca2c400aa434baddca652c661434, type: 3}
 --- !u!82 &1199523634805244808
 AudioSource:
