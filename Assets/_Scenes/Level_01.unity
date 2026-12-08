@@ -10637,6 +10637,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 6178494385404352344, guid: e617e6c48146e28409fdbaaee72c516c, type: 3}
+      propertyPath: turnIndicator
+      value: 
+      objectReference: {fileID: 2015309556}
+    - target: {fileID: 6178494385404352344, guid: e617e6c48146e28409fdbaaee72c516c, type: 3}
       propertyPath: startingPlayers
       value: 3
       objectReference: {fileID: 0}
@@ -15023,6 +15027,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c66500ab00148204ea4975df1a8b3476, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LilyPadNode
+--- !u!114 &2015309556 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1704956665731082389, guid: 9fab6a429bce38249b663b10e30533d7, type: 3}
+  m_PrefabInstance: {fileID: 679807308}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 883aa7cba2f20f9458fa9445dfe4c64b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EndTurnButton
 --- !u!1 &2033627828
 GameObject:
   m_ObjectHideFlags: 0
