@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
@@ -207,7 +208,7 @@ public class TurnManager : MonoBehaviour
             GameOverScreen gameOverScreen = Instantiate(gameOverScreenPrefab, transform);
             if (!won)
             {
-                gameOverScreen.GoToMainMenu();
+                _ = EndGameSequence(gameOverScreen);
             }
             else
             {
@@ -216,6 +217,15 @@ public class TurnManager : MonoBehaviour
         }
         else
             Debug.LogWarning("No GameOver_Canvas prefab assigned on TurnManager.");
+    }
+
+    private async Task EndGameSequence(GameOverScreen gameOverScreen)
+    {
+        // Hardcode half a second to let death animations play beforehand (I'm sorry it's showcase I'm so tired)
+        await Awaitable.WaitForSecondsAsync(0.5f);
+        await VideoPlayer.Instance?.WaitForCurrentVideoToEnd();
+        await VideoPlayer.Instance?.PlayVideo(VideoPlayer.VideoType.GameLoss);
+        gameOverScreen.GoToMainMenu();
     }
 
     public FrogUnit GetCurrentFrog()

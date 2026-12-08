@@ -26,9 +26,17 @@ public class VideoPlayer : MonoBehaviour
         GetComponent<UnityEngine.UI.Button>().onClick.AddListener(() => StopVideo());
     }
 
+    public async Task WaitForCurrentVideoToEnd()
+    {
+        var videoPlayer = GetComponent<UnityEngine.Video.VideoPlayer>();
+        while(videoPlayer.isPlaying && !videoCancelled)
+        { 
+            await Awaitable.WaitForSecondsAsync(0.1f);
+        }
+    }
+
     public async Task PlayVideo(VideoType type)
     {
-        videoCancelled = false;
         var videoPlayer = GetComponent<UnityEngine.Video.VideoPlayer>();
         videoPlayer.frame = 0;
         switch(type)
@@ -48,6 +56,7 @@ public class VideoPlayer : MonoBehaviour
         }
         gameObject.GetComponent<UnityEngine.UI.RawImage>().enabled = true;
         videoPlayer.Play();
+        videoCancelled = false;
         isVideoOpen = true;
         while((videoPlayer.isPlaying || !videoPlayer.isPrepared) && !videoCancelled)
         {
@@ -60,9 +69,11 @@ public class VideoPlayer : MonoBehaviour
             {
             case VideoType.FishStart:
                 StopVideo();
+                videoCancelled = true;
                 break;
             case VideoType.GameLoss:
                 StopVideo();
+                videoCancelled = true;
                 break;
             }
         }

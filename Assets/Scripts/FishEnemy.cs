@@ -203,9 +203,9 @@ public class FishEnemy : AEnemy
         foreach (FrogUnit frog in TurnManager.Instance.GetAllFrogs())
         {
             if (frog == null || frog.GetLilyPadFrogOn() != currentFishNode) continue;
-            frog.KillFrog();
             AudioManager.Instance?.PlayFishChomp(); //SFX; needs accompanying animation + newspaper stuff but this is here for now
             _ = VideoPlayer.Instance?.PlayVideo(VideoPlayer.VideoType.EatenFish);
+            frog.KillFrog();
             frogKilled = true;
         }
 
