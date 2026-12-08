@@ -977,6 +977,10 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4519493542017357454, guid: 4054eb4f90fb6a44394a64998c3aeb44, type: 3}
+      propertyPath: m_Transition
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8657719185864085688, guid: 4054eb4f90fb6a44394a64998c3aeb44, type: 3}
       propertyPath: m_Name
       value: BackButton
@@ -1102,6 +1106,10 @@ PrefabInstance:
     - target: {fileID: 1592516734708339634, guid: 4fc6e61d66b2e9d49a0b6a47d6c6f99b, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3771988070753101789, guid: 4fc6e61d66b2e9d49a0b6a47d6c6f99b, type: 3}
+      propertyPath: m_Transition
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3771988070753101789, guid: 4fc6e61d66b2e9d49a0b6a47d6c6f99b, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
@@ -1256,6 +1264,10 @@ PrefabInstance:
     - target: {fileID: 1592516734708339634, guid: 4fc6e61d66b2e9d49a0b6a47d6c6f99b, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3771988070753101789, guid: 4fc6e61d66b2e9d49a0b6a47d6c6f99b, type: 3}
+      propertyPath: m_Transition
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3771988070753101789, guid: 4fc6e61d66b2e9d49a0b6a47d6c6f99b, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size

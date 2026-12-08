@@ -4,8 +4,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.Serialization;
 using System.Threading.Tasks;
-using NUnit.Framework;
-using Unity.AppUI.MVVM;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -58,6 +56,8 @@ public class FrogUnit : MonoBehaviour
 
     public int AssignedPlayer => _assignedPlayer;
 
+    private bool laid = false;
+
 
     [SerializeField] ScoreRender iconUI;
     [SerializeField] CrownUI crown;
@@ -75,6 +75,7 @@ public class FrogUnit : MonoBehaviour
     void Start()
     {
         if (_currentLilyPad == null) Debug.LogWarning($"{name} has no starting lily pad assigned.");
+        _currentLilyPad.CurrentFrogsOnPad = 1;
 
         if (TurnManager.Instance != null)
             TurnManager.Instance.RegisterFrog(this, _assignedPlayer);
@@ -396,6 +397,8 @@ public class FrogUnit : MonoBehaviour
     // Lays a decoy egg on the frog's current pad. While any eggs exist, the fish chases eggs instead of frogs.
     private void LayEgg()
     {
+        if (laid) return;
+        laid = true;
         BasicNode currentPad = GetLilyPadFrogOn();
         if (currentPad == null) return;
         if (eggPrefab == null)

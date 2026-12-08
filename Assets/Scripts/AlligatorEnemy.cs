@@ -13,19 +13,11 @@ public class AlligatorEnemy : AEnemy
     private bool makeAlligatorAwakeOnTurn = false;
     private bool alligatorAwake = false;
     [SerializeField]
-    private Color alligatorNormalColor;
+    private Material alligatorNormalMaterial;
     [SerializeField]
-    private Color alligatorAwakeColor;
-    private SpriteRenderer alligatorEnemyRenderer;
-
-    protected void Start()
-    {
-        alligatorEnemyRenderer = this.gameObject.GetComponentInChildren<SpriteRenderer>();
-        if (!alligatorEnemyRenderer)
-        {
-            Debug.Log("Alligator enemy is missing a renderer, will not be able to update materials.");
-        }
-    }
+    private Material alligatorAngryMaterial;
+    [SerializeField]
+    private MeshRenderer alligatorObject;
 
     public void MakeAlligatorAwake(bool awake)
     {
@@ -46,11 +38,9 @@ public class AlligatorEnemy : AEnemy
 
     public void UpdateMaterial(bool alligatorAwake)
     {
-        alligatorEnemyRenderer.color = alligatorAwake ? alligatorAwakeColor : alligatorNormalColor;
-        for (int i = 0; i < alligatorNodes.Length; i++)
-        {
-            alligatorNodes[i].UpdateMaterial(alligatorAwake, alligatorAwakeColor, alligatorNormalColor);
-        }
+        Material[] materials = alligatorObject.materials;
+        materials[0] = alligatorAwake ? alligatorAngryMaterial : alligatorNormalMaterial;
+        alligatorObject.materials = materials;
     }
 
     public override void DoEnemyTurn()

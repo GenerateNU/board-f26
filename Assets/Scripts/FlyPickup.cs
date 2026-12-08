@@ -5,6 +5,12 @@ public class FlyPickup : MonoBehaviour
     private const int FlyScore = 20;
 
     [SerializeField] private GameObject flyVisual;
+    [SerializeField]
+    private Material flyOrangeMaterial;
+    [SerializeField]
+    private Material flyPurpleMaterial;
+    [SerializeField]
+    private SkinnedMeshRenderer flyObject;    
     public bool IsCollected { get; private set; } = false;
 
     public BasicNode flyNode { get; private set; }
@@ -16,6 +22,10 @@ public class FlyPickup : MonoBehaviour
     void Start()
     {
         flyNode = GetComponentInParent<BasicNode>();
+        Material[] materials = flyObject.materials;
+        int num = Random.Range(0, 2);
+        materials[0] = 0 == num ? flyOrangeMaterial : flyPurpleMaterial;
+        flyObject.materials = materials;
     }
 
     public void Collect(FrogUnit frog)

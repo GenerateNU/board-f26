@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using UnityEngine;
 
 /*
@@ -32,6 +33,7 @@ public class FishEnemy : AEnemy
     // This is since first fish turn is not necessarily first EnemyTurn
     // First fish turn should always be lilyPadsPerOddTurn
     private bool oddTurn = true;
+    private bool firstTurn = true;
 
     private Vector3 lastPos;
     private List<BasicNode> Path;
@@ -41,6 +43,21 @@ public class FishEnemy : AEnemy
 
     public override void DoEnemyTurn()
     {
+        if (firstTurn)
+        {
+            _ = FirstFishTurn();
+            return;
+        }
+        int steps = oddTurn ? lilyPadsPerOddTurn : lilyPadsPerEvenTurn;
+        oddTurn = !oddTurn;
+        StartMoving(steps, true);
+    }
+
+    private async Task FirstFishTurn()
+    {
+        await VideoPlayer.Instance?.PlayVideo(VideoPlayer.VideoType.FishStart);
+        firstTurn = false;
+        
         int steps = oddTurn ? lilyPadsPerOddTurn : lilyPadsPerEvenTurn;
         oddTurn = !oddTurn;
         StartMoving(steps, true);
@@ -186,9 +203,9 @@ public class FishEnemy : AEnemy
         foreach (FrogUnit frog in TurnManager.Instance.GetAllFrogs())
         {
             if (frog == null || frog.GetLilyPadFrogOn() != currentFishNode) continue;
-            frog.KillFrog();
             AudioManager.Instance?.PlayFishChomp(); //SFX; needs accompanying animation + newspaper stuff but this is here for now
             _ = VideoPlayer.Instance?.PlayVideo(VideoPlayer.VideoType.EatenFish);
+            frog.KillFrog();
             frogKilled = true;
         }
 

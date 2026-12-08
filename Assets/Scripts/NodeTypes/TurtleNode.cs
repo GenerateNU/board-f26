@@ -15,8 +15,9 @@ public class TurtleNode : LilyPadNode
     public override IReadOnlyList<BasicNode> Neighbors =>
         _isAtSecondarySpot ? secondaryNeighbors : primaryNeighbors;
 
-    private void Awake()
+    protected override void Awake()
     {
+        base.Start();
         _primaryPosition = transform.position;
     }
 

@@ -29,22 +29,44 @@ public class MainMenu : MonoBehaviour
     public void OnMainMenuPressed()
     {
         LevelProgression.GoToMainMenu();
+        if (InputHandler.Instance)
+        {
+            InputHandler.Instance.BlockAnimationSettings = false;
+        }
     }
 
     // HOW TO PLAY button
     public void OnHowToPlayPressed() => ShowOnly(howToPlayPanel);
 
     // Gear button
-    public void OnSettingsPressed() => ShowOnly(settingsPanel);
+    public void OnSettingsPressed() 
+    { 
+        if (InputHandler.Instance)
+        {
+            InputHandler.Instance.BlockAnimationSettings = true;
+        }
+        ShowOnly(settingsPanel); 
+    }
 
     // Back buttons on any panel
-    public void CloseAllPanels() => ShowOnly(null);
+    public void CloseAllPanels() 
+    {
+        ShowOnly(null);
+        if (InputHandler.Instance)
+        {
+            InputHandler.Instance.BlockAnimationSettings = false;
+        }
+    }
 
     // 2 / 3 Player
     public void SelectPlayers(int count)
     {
         GameSettings.PlayerCount = Mathf.Clamp(count, TurnManager.MinPlayers, TurnManager.MaxPlayers);
         Debug.Log($"Starting a run with {GameSettings.PlayerCount} player(s).");
+        if (InputHandler.Instance)
+        {
+            InputHandler.Instance.BlockAnimationSettings = false;
+        }        
         LevelProgression.StartRun(); // always starts on Level 3, then random unplayed levels
     }
 

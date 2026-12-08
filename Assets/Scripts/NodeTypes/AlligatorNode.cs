@@ -48,23 +48,11 @@ public class AlligatorNode : BasicNode
         {
             Debug.Log("Alligator node is missing a renderer, will not be able to update materials.");
         }
-        base.Start();
     }
 
     public override void CroakUsedOnPad()
     {
         alligatorEnemy.MakeAlligatorAwake(true);
-    }
-
-    public void UpdateMaterial(bool alligatorAwake, Color alligatorAwakeColor, Color alligatorNormalColor)
-    { // quick check to prevent NullReferenceException during all hands
-        if (alligatorRenderer != null)
-        {
-            Color targetColor = alligatorAwake ? alligatorAwakeColor : alligatorNormalColor;
-
-            // bc it's 3d now
-            alligatorRenderer.material.SetColor("_BaseColor", targetColor);
-        }
     }
 
     public void KillFrogsOnAlligator()
@@ -81,8 +69,8 @@ public class AlligatorNode : BasicNode
             if (frog.GetLilyPadFrogOn() == this)
             {
                 AudioManager.Instance?.PlayFishChomp();
-                frog.KillFrog();
                 _ = VideoPlayer.Instance?.PlayVideo(VideoPlayer.VideoType.EatenAlligator);
+                frog.KillFrog();
             }
         }
     }
