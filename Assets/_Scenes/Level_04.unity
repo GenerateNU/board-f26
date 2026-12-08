@@ -446,17 +446,14 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7188188502833689486, guid: 668397bd5bcb7784482b17d8e4c5eeda, type: 3}
       insertIndex: -1
       addedObject: {fileID: 785118878}
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1099292246011908914, guid: 668397bd5bcb7784482b17d8e4c5eeda, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 96103573}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 668397bd5bcb7784482b17d8e4c5eeda, type: 3}
 --- !u!114 &96103570 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6157787907189095142, guid: 668397bd5bcb7784482b17d8e4c5eeda, type: 3}
   m_PrefabInstance: {fileID: 96103569}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 96103572}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c66500ab00148204ea4975df1a8b3476, type: 3}
@@ -467,27 +464,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7188188502833689486, guid: 668397bd5bcb7784482b17d8e4c5eeda, type: 3}
   m_PrefabInstance: {fileID: 96103569}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &96103572 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1099292246011908914, guid: 668397bd5bcb7784482b17d8e4c5eeda, type: 3}
-  m_PrefabInstance: {fileID: 96103569}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &96103573
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 96103572}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 882fa8d352498b5439c0f994d29d1b5c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FlyPickup
-  flyVisual: {fileID: 0}
-  flyOrangeMaterial: {fileID: 0}
-  flyPurpleMaterial: {fileID: 0}
-  flyObject: {fileID: 0}
 --- !u!1 &103056303
 GameObject:
   m_ObjectHideFlags: 0
@@ -3640,17 +3616,14 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7188188502833689486, guid: 668397bd5bcb7784482b17d8e4c5eeda, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2104357873}
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1099292246011908914, guid: 668397bd5bcb7784482b17d8e4c5eeda, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 774908022}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 668397bd5bcb7784482b17d8e4c5eeda, type: 3}
 --- !u!114 &774908019 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6157787907189095142, guid: 668397bd5bcb7784482b17d8e4c5eeda, type: 3}
   m_PrefabInstance: {fileID: 774908018}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 774908021}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c66500ab00148204ea4975df1a8b3476, type: 3}
@@ -3661,27 +3634,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7188188502833689486, guid: 668397bd5bcb7784482b17d8e4c5eeda, type: 3}
   m_PrefabInstance: {fileID: 774908018}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &774908021 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1099292246011908914, guid: 668397bd5bcb7784482b17d8e4c5eeda, type: 3}
-  m_PrefabInstance: {fileID: 774908018}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &774908022
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 774908021}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 882fa8d352498b5439c0f994d29d1b5c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FlyPickup
-  flyVisual: {fileID: 0}
-  flyOrangeMaterial: {fileID: 0}
-  flyPurpleMaterial: {fileID: 0}
-  flyObject: {fileID: 0}
 --- !u!1001 &781362811
 PrefabInstance:
   m_ObjectHideFlags: 0
