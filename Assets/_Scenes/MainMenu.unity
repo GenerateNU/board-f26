@@ -835,6 +835,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1993451666}
     m_Modifications:
+    - target: {fileID: 1412300674857891556, guid: 8af7da3303cf8a34da33623ff605a70a, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2173014854207433671, guid: 8af7da3303cf8a34da33623ff605a70a, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: -269.00003
@@ -985,7 +989,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8912520937787334820, guid: 8af7da3303cf8a34da33623ff605a70a, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -1497
+      value: -1348
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
