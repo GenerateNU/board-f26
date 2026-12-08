@@ -46,6 +46,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlyPickup
   flyVisual: {fileID: 8520468872066065289}
+  flyOrangeMaterial: {fileID: 2100000, guid: de78f956bc32acc4fa95fe0135fa785d, type: 2}
+  flyPurpleMaterial: {fileID: 2100000, guid: a745c16c828e40c4b8e6ddca232650d2, type: 2}
+  flyObject: {fileID: 4562999940218076368}
 --- !u!1001 &9190300646071047156
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -259,6 +262,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5436cdf41a2f23d4a9bf4a0c7406c138, type: 3}
+--- !u!137 &4562999940218076368 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 4672917803241058084, guid: 5436cdf41a2f23d4a9bf4a0c7406c138, type: 3}
+  m_PrefabInstance: {fileID: 9190300646071047156}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &8520468872066065289 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 699264061323276413, guid: 5436cdf41a2f23d4a9bf4a0c7406c138, type: 3}
