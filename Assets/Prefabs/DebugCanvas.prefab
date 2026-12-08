@@ -2344,6 +2344,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5466392871606180773}
+  - component: {fileID: 5280349058932245411}
   m_Layer: 5
   m_Name: Results
   m_TagString: Untagged
@@ -2371,6 +2372,26 @@ RectTransform:
   m_AnchoredPosition: {x: -122, y: 422}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &5280349058932245411
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5931139981900158673}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e38115e3187e3b4bb5895b85489baa5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ResultsScreen
+  playerNames:
+  - {fileID: 6148882807028295398}
+  - {fileID: 8925256278428845335}
+  - {fileID: 957075416044426993}
+  playerScores:
+  - {fileID: 2805940593253946155}
+  - {fileID: 2434639994507165822}
+  - {fileID: 5981218658340924697}
 --- !u!1 &6008853659219009820
 GameObject:
   m_ObjectHideFlags: 0

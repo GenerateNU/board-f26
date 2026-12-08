@@ -43,30 +43,34 @@ public class FishEnemy : AEnemy
 
     public override void DoEnemyTurn()
     {
-        if (firstTurn)
-        {
-            _ = FirstFishTurn();
-            return;
-        }
-        int steps = oddTurn ? lilyPadsPerOddTurn : lilyPadsPerEvenTurn;
-        oddTurn = !oddTurn;
-        StartMoving(steps, true);
-    }
-
-    private async Task FirstFishTurn()
-    {
-        await VideoPlayer.Instance?.PlayVideo(VideoPlayer.VideoType.FishStart);
-        firstTurn = false;
         
         int steps = oddTurn ? lilyPadsPerOddTurn : lilyPadsPerEvenTurn;
         oddTurn = !oddTurn;
+        if (firstTurn)
+        {
+            _ = FirstFishTurn(steps, true);
+            return;
+        }
         StartMoving(steps, true);
+    }
+
+    private async Task FirstFishTurn(int steps, bool eatFish)
+    {
+        await VideoPlayer.Instance?.PlayVideo(VideoPlayer.VideoType.FishStart);
+        firstTurn = false;
+
+        StartMoving(steps, eatFish);
     }
 
     // Called when a frog uses the Croak action
     // Handle separately from DoEnemyTurn as we should not eat here (also we don't want to change oddTurn)
     public override void CroakUsed()
     {
+        if (firstTurn)
+        {
+            _ = FirstFishTurn(lilyPadsWhenCroaked, false);
+            return;
+        }
         StartMoving(lilyPadsWhenCroaked, false);
     }
 

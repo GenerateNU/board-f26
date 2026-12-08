@@ -60,6 +60,9 @@ public class TurnManager : MonoBehaviour
     [Header("Game Over")]
     [Tooltip("The GameOver_Canvas prefab (with the GameOverScreen script on its root).")]
     [SerializeField] private GameOverScreen gameOverScreenPrefab;
+    // GameOverScreen canvas not properly set up and it seems like it'd be more work to fix it
+    // Going to do a bad design thing here since showcase is tomorrow and add extra field
+    [SerializeField] private ResultsScreen resultsScreen;
 
     private readonly List<PlayerSlot> _players = new List<PlayerSlot>();
     private readonly Dictionary<int, FrogUnit> _frogs = new Dictionary<int, FrogUnit>(); // player number -> frog
@@ -249,6 +252,14 @@ public class TurnManager : MonoBehaviour
             else
             {
                 gameOverScreen.Show(won);
+                if (LevelProgression.IsLastLevel)
+                {
+                    resultsScreen.gameObject.SetActive(true);
+                    List<PlayerSlot> sortedPlayers = _players
+                        .OrderByDescending(p => p.Score)
+                        .ToList();
+                    resultsScreen.ShowResults(sortedPlayers);
+                }
             }
         }
         else

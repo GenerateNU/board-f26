@@ -3356,6 +3356,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 199
       objectReference: {fileID: 0}
+    - target: {fileID: 1159285374267681869, guid: 9fab6a429bce38249b663b10e30533d7, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1327493952730136161, guid: 9fab6a429bce38249b663b10e30533d7, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -3452,6 +3456,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3503217246255923730, guid: 9fab6a429bce38249b663b10e30533d7, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3813768889150808577, guid: 9fab6a429bce38249b663b10e30533d7, type: 3}
       propertyPath: handler
       value: 
@@ -3525,6 +3533,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 1327493952730136161, guid: 9fab6a429bce38249b663b10e30533d7, type: 3}
   m_PrefabInstance: {fileID: 679807308}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &679807310 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5280349058932245411, guid: 9fab6a429bce38249b663b10e30533d7, type: 3}
+  m_PrefabInstance: {fileID: 679807308}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e38115e3187e3b4bb5895b85489baa5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ResultsScreen
 --- !u!1 &679807311 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 9076183374305405266, guid: 9fab6a429bce38249b663b10e30533d7, type: 3}
@@ -5096,7 +5115,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1149124020
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6369,6 +6388,10 @@ PrefabInstance:
       propertyPath: turnText
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 6178494385404352344, guid: e617e6c48146e28409fdbaaee72c516c, type: 3}
+      propertyPath: resultsScreen
+      value: 
+      objectReference: {fileID: 679807310}
     - target: {fileID: 6178494385404352344, guid: e617e6c48146e28409fdbaaee72c516c, type: 3}
       propertyPath: turnIndicator
       value: 
