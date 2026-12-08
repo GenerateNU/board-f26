@@ -6,9 +6,9 @@ public class ScoreRender : MonoBehaviour
 {
     [SerializeField] TextMeshProUGUI score;
 
-    public int scoreValue;
+    public float scoreValue;
 
-    public void initiateScore(int score)
+    public void initiateScore(float score)
     {
         UpdateScoreText(score);
     }
@@ -29,7 +29,7 @@ public class ScoreRender : MonoBehaviour
 
     }
 
-    public void UpdateScoreText(int scoreNumber)
+    public void UpdateScoreText(float scoreNumber)
     {
         scoreValue = scoreNumber;
         score.text = scoreNumber.ToString();

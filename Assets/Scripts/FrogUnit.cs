@@ -24,7 +24,7 @@ public class FrogUnit : MonoBehaviour
 
     // One hop per turn. Reset in StartTurn().
     public bool HasMovedThisTurn { get; private set; }
-    public int Score { get; private set; }
+    public float Score { get; private set; }
 
     [Header("Movement")]
     [SerializeField]
@@ -65,6 +65,12 @@ public class FrogUnit : MonoBehaviour
     void Awake()
     {
         _currentLilyPad = _startingLilyPad;
+        if (TurnManager.Instance != null) TurnManager.Instance.SetScores += SetScoreFromPlayer;
+    }
+
+    void OnDestroy()
+    {
+        if (TurnManager.Instance != null) TurnManager.Instance.SetScores -= SetScoreFromPlayer;
     }
     void Start()
     {
@@ -75,8 +81,25 @@ public class FrogUnit : MonoBehaviour
             TurnManager.Instance.RegisterFrog(this, _assignedPlayer);
         else
             Debug.LogWarning($"{name}: no TurnManager in the scene, so this frog can't take turns.");
+    }
 
-        iconUI.initiateScore(Score);
+    // Used when this frog's player isn't in the game: hides the frog and its score icon.
+    public void RemoveFromGame()
+    {
+        if (iconUI != null) iconUI.gameObject.SetActive(false);
+        if (crown != null) crown.GoToLeadingPlayer(); // don't leave the crown on the hidden icon
+        gameObject.SetActive(false);
+    }
+
+    // Loads this player's score carried over from earlier levels and renders it on the player icon.
+    void SetScoreFromPlayer()
+    {
+        TurnManager.PlayerSlot slot = TurnManager.Instance.GetPlayer(_assignedPlayer);
+        if (slot == null) return; // this player isn't in the game (frog was removed)
+
+        Score = slot.Score;
+        if (iconUI != null) iconUI.initiateScore(Score);
+        if (crown != null) crown.GoToLeadingPlayer();
     }
 
     public void KillFrog()
@@ -117,8 +140,9 @@ public class FrogUnit : MonoBehaviour
     public void AddScore(int points)
     {
         Score += points;
-        iconUI.UpdateScoreText(Score);
-        crown.GoToLeadingPlayer();
+        TurnManager.Instance?.SetPlayerScore(_assignedPlayer, Score);
+        if (iconUI != null) iconUI.UpdateScoreText(Score);
+        if (crown != null) crown.GoToLeadingPlayer();
     }
 
     // Turn Logic

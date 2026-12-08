@@ -20,9 +20,11 @@ public class CrownUI : MonoBehaviour
     [ContextMenu("go to leading")]
     public void GoToLeadingPlayer()
     {
-        int max = 0;
+        float max = 0;
+        currentParent = null; // re-pick every time, so a since-hidden icon isn't kept
         foreach (ScoreRender icon in playerIcons)
         {
+            if (icon == null || !icon.gameObject.activeInHierarchy) continue; // player not in this game
             if (icon.scoreValue > max)
             {
                 max = icon.scoreValue;

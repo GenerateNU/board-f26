@@ -17,21 +17,35 @@ public class TurnManager : MonoBehaviour
         public int Number;   // 1-based: Player 1, Player 2, ...
         public string Name;
 
-        public float Score; //if player dies. score is set to -1
+        public float Score;
 
         public PlayerSlot(int number)
         {
             Number = number;
             Name = "Player " + number;
 
-            Score = 0;
+            // Carry over the score from earlier levels this run (0 on the first level).
+            Score = GameSettings.GetSavedScore(number);
         }
     }
 
     public const int MinPlayers = 2;
     public const int MaxPlayers = 3;
+    private static TurnManager _instance;
+    public static TurnManager Instance
+    {
+        get
+        {
+            if (_instance == null)
+            {
+                _instance = FindFirstObjectByType<TurnManager>();
 
-    public static TurnManager Instance { get; private set; }
+            }
+            return _instance;
+        }
+
+    }
+
 
     [Header("Players")]
     [Tooltip("Players to use when the level is played directly in the editor. " +
@@ -74,6 +88,8 @@ public class TurnManager : MonoBehaviour
 
     public event System.Action<PlayerSlot> OnGameEnd;
 
+    public event Action SetScores;
+
 
     private void Awake()
     {
@@ -83,12 +99,12 @@ public class TurnManager : MonoBehaviour
             Destroy(gameObject);
             return;
         }
-        Instance = this;
+        _instance = this;
     }
 
     private void OnDestroy()
     {
-        if (Instance == this) Instance = null;
+        if (_instance == this) _instance = null;
     }
 
     private void Start()
@@ -100,6 +116,9 @@ public class TurnManager : MonoBehaviour
 
         // Frogs for players who aren't in this game get removed.
         RemoveFrogsWithoutPlayers();
+
+        // Frogs pull their player's carried-over score and show it on their player icon.
+        SetScores?.Invoke();
 
         // With no players yet, sit on the enemy turn until someone joins.
         CurrentPhase = _players.Count > 0 ? TurnPhase.Player : TurnPhase.Enemy;
@@ -140,7 +159,7 @@ public class TurnManager : MonoBehaviour
         // Frog registered after the game started for a player who isn't playing: remove it.
         if (_started && playerNumber > _players.Count)
         {
-            frog.gameObject.SetActive(false);
+            frog.RemoveFromGame();
             return;
         }
 
@@ -166,7 +185,7 @@ public class TurnManager : MonoBehaviour
         {
             FrogUnit frog = _frogs[playerNumber];
             _frogs.Remove(playerNumber); // remove first so it doesn't count toward win/loss
-            if (frog != null) frog.gameObject.SetActive(false);
+            if (frog != null) frog.RemoveFromGame();
         }
     }
 
@@ -184,6 +203,22 @@ public class TurnManager : MonoBehaviour
         }
     }
 
+    public PlayerSlot GetPlayer(int playerNumber) => _players.Find(p => p.Number == playerNumber);
+
+    // Called by a frog whenever its score changes, so the player's slot stays the source of truth.
+    public void SetPlayerScore(int playerNumber, float score)
+    {
+        PlayerSlot slot = GetPlayer(playerNumber);
+        if (slot != null) slot.Score = score;
+    }
+
+    // Keeps every player's score for the next level. Only done on a win, so
+    // restarting a level doesn't keep points earned in the failed attempt.
+    private void SaveScoresForNextLevel()
+    {
+        foreach (PlayerSlot slot in _players) GameSettings.SaveScore(slot.Number, slot.Score);
+    }
+
     PlayerSlot DecideWinner()
     {
         float maxScore = _players.Max(p => p.Score);
@@ -198,6 +233,7 @@ public class TurnManager : MonoBehaviour
         if (_gameOver) return;
         _gameOver = true;
         _frogsSucceeded = 0;
+        if (won) SaveScoresForNextLevel();
         PlayerSlot winner = DecideWinner();
         OnGameEnd?.Invoke(winner);
 

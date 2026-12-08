@@ -36,12 +36,14 @@ public static class LevelProgression
         _remaining.Clear();
         _currentLevelIndex = -1;
         _runStarted = false;
+        GameSettings.ResetScores();
     }
 
     public static void StartRun()
     {
         if (SceneFader.IsFading) return; // already starting (e.g. button pressed twice)
 
+        GameSettings.ResetScores(); // a new run starts everyone at 0
         _remaining.Clear();
         for (int i = 0; i < LevelScenes.Length; i++)
         {
