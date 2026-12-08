@@ -19,16 +19,25 @@ public class AlligatorEnemy : AEnemy
     [SerializeField]
     private MeshRenderer alligatorObject;
 
-    public void MakeAlligatorAwake(bool awake)
+        public void MakeAlligatorAwake(bool awake)
     {
         if (awake)
         {
             roundsLeft = roundsUntilSleep;
         }
+
+        // if state changes
+        if (awake && !alligatorAwake)
+        {
+            AudioManager.Instance?.PlayAlligatorAngry(); //asleep to awake
+        }
+        else if (!awake && alligatorAwake)
+        {
+            AudioManager.Instance?.PlayAlligatorSleep(); //awake to asleep
+        }
+
         alligatorAwake = awake;
         UpdateMaterial(alligatorAwake);
-        if (awake) AudioManager.Instance?.PlayAlligatorAngry(); // woke up
-        else AudioManager.Instance?.PlayAlligatorSleep(); //otherwise asleep
     }
 
     public void MakeAlligatorAwakeOnTurn(bool awake)
@@ -52,7 +61,6 @@ public class AlligatorEnemy : AEnemy
         {
             MakeAlligatorAwake(makeAlligatorAwakeOnTurn);
             makeAlligatorAwakeOnTurn = false;
-            AudioManager.Instance?.PlayAlligatorAngry();
             animationFinished = true;
             return;
         }

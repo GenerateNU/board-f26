@@ -5,6 +5,11 @@ public class AudioManager : MonoBehaviour
     // so everything else can grab it via AudioManager.Instance
     public static AudioManager Instance { get; private set; }
 
+
+    //alligators count as 3 lilypads so when any alligator sfx plays it plays 3 times, annihilating the ears
+    private AudioClip _lastPlayedClip;
+    private float _lastPlayedTime;
+
     // these 3 should be adjustable in settings later (managers from top to bottom: sfx, music, ambience)
     [Header("AUDIO SOURCES")]
     [SerializeField] private AudioSource sfxSource; //for sfx, can overlap (Play on Awake, DOESN'T LOOP)
@@ -12,8 +17,8 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioSource ambienceSource; //ambience, also loops
 
     [Header("LOOPABLE ONES")]
-    [SerializeField] private AudioClip AmbianceLoop; //currently placeholder 40s loop
-    [SerializeField] private AudioClip BGMLoop; //currently placeholder royalty free smooth jazz from youtube
+    [SerializeField] private AudioClip AmbianceLoop; //40s loop
+    [SerializeField] private AudioClip BGMLoop; //jack deeplight song
 
     [Header("FROG SFX")]
     [SerializeField] private AudioClip[] hopSFX; //LIST BC theres 4 variants
@@ -26,19 +31,21 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip fishCronchSFX; //1 variant; plays on kill
     [SerializeField] private AudioClip fishMove1SFX; //1 variant 
     [SerializeField] private AudioClip fishMove2SFX; //1 variant 
-    [SerializeField] private AudioClip alliWokeSFX; //PLACEHOLDER; plays when alligator is awoken
-    [SerializeField] private AudioClip alliSleepSFX; //PLACEHOLDER; plays when alligator falls back asleep
+    [SerializeField] private AudioClip alliWokeSFX; //plays when alligator is awoken
+    [SerializeField] private AudioClip alliSleepSFX; //plays when alligator falls back asleep
+    [SerializeField] private AudioClip alliEatSFX; //plays when alligator eats frog
     //need to determine if chomp is same SFX as egg eaten or fish eaten or if it's the same (based on if gators have anim)
 
     [Header("PICKUPS ALSO TURTLES SFX")]
     [SerializeField] private AudioClip flyCollectSFX; //1 variant 
     [SerializeField] private AudioClip flyScaredSFX; //1 variant 
-    [SerializeField] private AudioClip turtleMoveSFX; //PLACEHOLDER; no SFX yet
-    [SerializeField] private AudioClip turtleWakeSFX; //PLACEHOLDER; no SFX yet
+    [SerializeField] private AudioClip turtleMoveSFX; //1 variant
+    [SerializeField] private AudioClip turtleWakeSFX; //1 variant 
 
     [Header("UI SFX")]
-    [SerializeField] private AudioClip buttonClickSound;
-    [SerializeField] private AudioClip turnChangeSound; //PLACEHOLDER; no SFX yet
+    [SerializeField] private AudioClip buttonClickSound; //1 variant 
+    [SerializeField] private AudioClip buttonClickSoundBack; //only plays when clicking Back
+    [SerializeField] private AudioClip turnChangeSound; //1 variant
     //TO ADD: newspaper sfx
 
     //quick safety thing
@@ -72,6 +79,11 @@ public class AudioManager : MonoBehaviour
     public void PlaySFX(AudioClip clip, float volume = 1f, bool randomizePitch = true) //default 1f vol, pitch gets +/- 5% shifted
     {
         if (clip == null || sfxSource == null) return; //safety
+
+        //prevent SFX stacking
+        if (clip == _lastPlayedClip && Time.time - _lastPlayedTime < 0.05f) return;
+        _lastPlayedClip = clip;
+        _lastPlayedTime = Time.time;
 
         // 5% clamped range pitch shift so it sounds less repetitive
         sfxSource.pitch = randomizePitch ? Random.Range(0.95f, 1.05f) : 1f;
@@ -138,7 +150,7 @@ then it plays the SFX
     //frog
     public void PlayHop() => PlayRandomSFX(hopSFX);
     public void PlayLand() => PlayRandomSFX(landSFX);
-    public void PlayCroak() => PlaySFX(croakSFX, 1.2f, false); // false bc it shouldnt pitch shift; 1.2x to test loudness
+    public void PlayCroak() => PlaySFX(croakSFX, 1.1f, true); // false bc it shouldnt pitch shift; 1.2x to test loudness
     public void PlayLayEgg() => PlaySFX(layEggSFX);
     public void PlayEggDestroyed() => PlaySFX(eggDestroyedSound);
 
@@ -148,8 +160,9 @@ then it plays the SFX
     public void PlayFishMove2() => PlaySFX(fishMove2SFX);
 
     //alligators
-    public void PlayAlligatorAngry() => PlaySFX(alliWokeSFX);
+    public void PlayAlligatorAngry() => PlaySFX(alliWokeSFX, 1.0f, false);
     public void PlayAlligatorSleep() => PlaySFX(alliSleepSFX);
+    public void PlayAlligatorEat() => PlaySFX(alliEatSFX, 1.0f, false);
 
     //flies
     public void PlayFlyCollect() => PlaySFX(flyCollectSFX);
@@ -161,6 +174,7 @@ then it plays the SFX
 
     //UI stuff
     public void PlayButtonClick() => PlaySFX(buttonClickSound, 0.8f, false);
+    public void PlayButtonClick2() => PlaySFX(buttonClickSoundBack, 0.8f, false);
     public void PlayTurnChange() => PlaySFX(turnChangeSound, 0.7f, false);
 
     //for when we have a settings screen

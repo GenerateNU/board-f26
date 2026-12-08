@@ -18,6 +18,7 @@ public class MainMenu : MonoBehaviour
     // PLAY button
     public void OnPlayPressed()
     {
+        AudioManager.Instance?.PlayButtonClick();
         if (playerSelectPanel == null)
         {
             SelectPlayers(TurnManager.MinPlayers); // no panel set up yet: just start
@@ -28,11 +29,13 @@ public class MainMenu : MonoBehaviour
 
     public void OnPlayAgainPressed()
     {
+        AudioManager.Instance?.PlayButtonClick();
         SelectPlayers(TurnManager.Instance.PlayerCount);
     }
 
     public void OnMainMenuPressed()
     {
+        AudioManager.Instance?.PlayButtonClick();
         LevelProgression.GoToMainMenu();
         if (InputHandler.Instance)
         {
@@ -41,11 +44,16 @@ public class MainMenu : MonoBehaviour
     }
 
     // HOW TO PLAY button
-    public void OnHowToPlayPressed() => ShowOnly(howToPlayPanel);
+    public void OnHowToPlayPressed()
+    {
+        AudioManager.Instance?.PlayButtonClick();
+        ShowOnly(howToPlayPanel);
+    }
 
     // Gear button
     public void OnSettingsPressed() 
     { 
+        AudioManager.Instance?.PlayButtonClick();
         if (InputHandler.Instance)
         {
             InputHandler.Instance.BlockAnimationSettings = true;
@@ -56,6 +64,15 @@ public class MainMenu : MonoBehaviour
     // Back buttons on any panel
     public void CloseAllPanels() 
     {
+        //kept playing on boot bc of Start()
+        bool wasPanelOpen = (playerSelectPanel != null && playerSelectPanel.activeSelf)
+                         || (howToPlayPanel != null && howToPlayPanel.activeSelf)
+                         || (settingsPanel != null && settingsPanel.activeSelf);
+
+        if (wasPanelOpen)
+        {
+            AudioManager.Instance?.PlayButtonClick2();
+        }
         ShowOnly(null);
         if (InputHandler.Instance)
         {
@@ -66,6 +83,11 @@ public class MainMenu : MonoBehaviour
     // 2 / 3 Player
     public void SelectPlayers(int count)
     {
+        //this check is here to prevent double playing
+        if (playerSelectPanel != null)
+        {
+            AudioManager.Instance?.PlayButtonClick();
+        }
         GameSettings.PlayerCount = Mathf.Clamp(count, TurnManager.MinPlayers, TurnManager.MaxPlayers);
         Debug.Log($"Starting a run with {GameSettings.PlayerCount} player(s).");
         if (InputHandler.Instance)

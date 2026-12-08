@@ -5848,6 +5848,54 @@ PrefabInstance:
       propertyPath: m_Name
       value: Managers
       objectReference: {fileID: 0}
+    - target: {fileID: 1842957497017171990, guid: e617e6c48146e28409fdbaaee72c516c, type: 3}
+      propertyPath: BGMLoop
+      value: 
+      objectReference: {fileID: 8300000, guid: 655c46c4d08f87544a2170d0d8f53db6, type: 3}
+    - target: {fileID: 1842957497017171990, guid: e617e6c48146e28409fdbaaee72c516c, type: 3}
+      propertyPath: sfxSource
+      value: 
+      objectReference: {fileID: 1356808121}
+    - target: {fileID: 1842957497017171990, guid: e617e6c48146e28409fdbaaee72c516c, type: 3}
+      propertyPath: alliEatSFX
+      value: 
+      objectReference: {fileID: 8300000, guid: 134d513947eee8541b976d8e1e7f521a, type: 3}
+    - target: {fileID: 1842957497017171990, guid: e617e6c48146e28409fdbaaee72c516c, type: 3}
+      propertyPath: alliWokeSFX
+      value: 
+      objectReference: {fileID: 8300000, guid: 0054190ec0f7b3448a509f6270ceec44, type: 3}
+    - target: {fileID: 1842957497017171990, guid: e617e6c48146e28409fdbaaee72c516c, type: 3}
+      propertyPath: musicSource
+      value: 
+      objectReference: {fileID: 1356808120}
+    - target: {fileID: 1842957497017171990, guid: e617e6c48146e28409fdbaaee72c516c, type: 3}
+      propertyPath: alliSleepSFX
+      value: 
+      objectReference: {fileID: 8300000, guid: 122329b866a69444a855c28bd391f7ff, type: 3}
+    - target: {fileID: 1842957497017171990, guid: e617e6c48146e28409fdbaaee72c516c, type: 3}
+      propertyPath: flyCollectSFX
+      value: 
+      objectReference: {fileID: 8300000, guid: 56db52c0e70754e4dbf8699856f01473, type: 3}
+    - target: {fileID: 1842957497017171990, guid: e617e6c48146e28409fdbaaee72c516c, type: 3}
+      propertyPath: turtleMoveSFX
+      value: 
+      objectReference: {fileID: 8300000, guid: 080417dea8c709442a6e7ab588c891b3, type: 3}
+    - target: {fileID: 1842957497017171990, guid: e617e6c48146e28409fdbaaee72c516c, type: 3}
+      propertyPath: turtleWakeSFX
+      value: 
+      objectReference: {fileID: 8300000, guid: 080417dea8c709442a6e7ab588c891b3, type: 3}
+    - target: {fileID: 1842957497017171990, guid: e617e6c48146e28409fdbaaee72c516c, type: 3}
+      propertyPath: ambienceSource
+      value: 
+      objectReference: {fileID: 1356808119}
+    - target: {fileID: 1842957497017171990, guid: e617e6c48146e28409fdbaaee72c516c, type: 3}
+      propertyPath: turnChangeSound
+      value: 
+      objectReference: {fileID: 8300000, guid: e12c60ebc27a58145ad8b7471bea9257, type: 3}
+    - target: {fileID: 1842957497017171990, guid: e617e6c48146e28409fdbaaee72c516c, type: 3}
+      propertyPath: buttonClickSoundBack
+      value: 
+      objectReference: {fileID: 8300000, guid: e12c60ebc27a58145ad8b7471bea9257, type: 3}
     - target: {fileID: 5411670380741070961, guid: e617e6c48146e28409fdbaaee72c516c, type: 3}
       propertyPath: _camera
       value: 
@@ -5976,6 +6024,21 @@ PrefabInstance:
 --- !u!4 &1356808118 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7684887356647816096, guid: e617e6c48146e28409fdbaaee72c516c, type: 3}
+  m_PrefabInstance: {fileID: 1356808117}
+  m_PrefabAsset: {fileID: 0}
+--- !u!82 &1356808119 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 3006326933598758620, guid: e617e6c48146e28409fdbaaee72c516c, type: 3}
+  m_PrefabInstance: {fileID: 1356808117}
+  m_PrefabAsset: {fileID: 0}
+--- !u!82 &1356808120 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 7522281850527658753, guid: e617e6c48146e28409fdbaaee72c516c, type: 3}
+  m_PrefabInstance: {fileID: 1356808117}
+  m_PrefabAsset: {fileID: 0}
+--- !u!82 &1356808121 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 1199523634805244808, guid: e617e6c48146e28409fdbaaee72c516c, type: 3}
   m_PrefabInstance: {fileID: 1356808117}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1373142559
