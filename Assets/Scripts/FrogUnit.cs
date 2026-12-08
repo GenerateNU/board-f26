@@ -123,7 +123,22 @@ public class FrogUnit : MonoBehaviour
 
         if (_currentLilyPad != null) _currentLilyPad.CurrentFrogsOnPad -= 1;
         SetNeighborHighlights(false);
+
+        // Died (didn't reach the goal): lose the points earned this level.
+        // Done before UnregisterFrog, which may end the level and save everyone's scores.
+        if (!_frogSucceeded) LoseLevelScore();
+
         TurnManager.Instance?.UnregisterFrog(this, _assignedPlayer, _frogSucceeded);
+    }
+
+    // Resets this player's score to what they had at the start of the level and updates the icon.
+    private void LoseLevelScore()
+    {
+        if (TurnManager.Instance == null) return;
+
+        Score = TurnManager.Instance.ResetLevelScore(_assignedPlayer);
+        if (iconUI != null) iconUI.UpdateScoreText(Score);
+        if (crown != null) crown.GoToLeadingPlayer();
     }
 
     // Getters and Setters

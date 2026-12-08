@@ -215,6 +215,24 @@ public class TurnManager : MonoBehaviour
         if (slot != null) slot.Score = score;
     }
 
+    // Points this player has earned in this level only (their total minus what they started the level with).
+    public float GetScoreEarnedThisLevel(int playerNumber)
+    {
+        PlayerSlot slot = GetPlayer(playerNumber);
+        return slot != null ? slot.Score - GameSettings.GetSavedScore(playerNumber) : 0f;
+    }
+
+    // Throws away the points this player earned in this level (e.g. their frog died),
+    // keeping the score carried over from earlier levels. Returns the player's new total.
+    public float ResetLevelScore(int playerNumber)
+    {
+        PlayerSlot slot = GetPlayer(playerNumber);
+        if (slot == null) return 0f;
+
+        slot.Score = GameSettings.GetSavedScore(playerNumber);
+        return slot.Score;
+    }
+
     // Keeps every player's score for the next level. Only done on a win, so
     // restarting a level doesn't keep points earned in the failed attempt.
     private void SaveScoresForNextLevel()

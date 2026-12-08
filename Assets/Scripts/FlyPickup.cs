@@ -10,7 +10,7 @@ public class FlyPickup : MonoBehaviour
     [SerializeField]
     private Material flyPurpleMaterial;
     [SerializeField]
-    private SkinnedMeshRenderer flyObject;    
+    private SkinnedMeshRenderer flyObject;
     public bool IsCollected { get; private set; } = false;
 
     public BasicNode flyNode { get; private set; }
