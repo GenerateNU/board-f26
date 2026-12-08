@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using UnityEngine;
 
 /*
@@ -44,9 +45,19 @@ public class FishEnemy : AEnemy
     {
         if (firstTurn)
         {
-            _ = VideoPlayer.Instance?.PlayVideo(VideoPlayer.VideoType.FishStart);
-            firstTurn = false;
+            _ = FirstFishTurn();
+            return;
         }
+        int steps = oddTurn ? lilyPadsPerOddTurn : lilyPadsPerEvenTurn;
+        oddTurn = !oddTurn;
+        StartMoving(steps, true);
+    }
+
+    private async Task FirstFishTurn()
+    {
+        await VideoPlayer.Instance?.PlayVideo(VideoPlayer.VideoType.FishStart);
+        firstTurn = false;
+        
         int steps = oddTurn ? lilyPadsPerOddTurn : lilyPadsPerEvenTurn;
         oddTurn = !oddTurn;
         StartMoving(steps, true);
