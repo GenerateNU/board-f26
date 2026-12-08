@@ -62,6 +62,7 @@ public class FishEnemy : AEnemy
     // Kept for other scripts / testing: take one step toward a specific node (eating allowed).
     public void MoveTowards(BasicNode target)
     {
+        AudioManager.Instance?.PlayFishMove1();
         StartMoving(1, true, target);
     }
 
@@ -168,6 +169,7 @@ public class FishEnemy : AEnemy
         {
             if (egg.Node != currentFishNode) continue;
             egg.Eat();
+            AudioManager.Instance?.PlayEggDestroyed();
             return true;
         }
 

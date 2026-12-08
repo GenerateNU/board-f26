@@ -92,6 +92,7 @@ public class TurtleNode : LilyPadNode
         {
             if (frogs[i] != null && frogs[i].GetLilyPadFrogOn() == this)
             {
+                AudioManager.Instance?.PlayTurtleMove();
                 frogs[i].transform.position += movement;
             }
         }

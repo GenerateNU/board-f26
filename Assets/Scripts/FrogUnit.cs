@@ -386,6 +386,7 @@ public class FrogUnit : MonoBehaviour
         if (egg == null) egg = eggObject.AddComponent<DecoyEgg>(); // safety if the prefab is missing it
         egg.Init(currentPad, this);
         _activeEgg = egg;
+        AudioManager.Instance?.PlayLayEgg();
 
         Debug.Log($"{name} laid a decoy egg on {currentPad.name}");
         HasActedThisTurn = true;

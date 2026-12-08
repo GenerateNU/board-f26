@@ -26,6 +26,7 @@ public class FlyPickup : MonoBehaviour
 
         if (IsCollected || frog == null || frog.GetLilyPadFrogOn() != flyNode) return;
         Debug.Log("fly eaten");
+        AudioManager.Instance?.PlayFlyCollect();
         frog.AddScore(FlyScore);
         RemoveFly();
     }
