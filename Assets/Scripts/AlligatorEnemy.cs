@@ -52,6 +52,7 @@ public class AlligatorEnemy : AEnemy
         {
             MakeAlligatorAwake(makeAlligatorAwakeOnTurn);
             makeAlligatorAwakeOnTurn = false;
+            AudioManager.Instance?.PlayAlligatorAngry();
             animationFinished = true;
             return;
         }

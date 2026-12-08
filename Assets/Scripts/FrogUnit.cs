@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Runtime.Serialization;
 using System.Threading.Tasks;
 using Unity.VisualScripting;
@@ -18,7 +19,7 @@ public class FrogUnit : MonoBehaviour
 {
     [Header("Turn")]
     [Tooltip("Which player (1-3) controls this frog.")]
-    [SerializeField, Range(1, TurnManager.MaxPlayers)]
+    [SerializeField, UnityEngine.Range(1, TurnManager.MaxPlayers)]
     private int _assignedPlayer = 1;
 
     // One hop per turn. Reset in StartTurn().
@@ -245,6 +246,22 @@ public class FrogUnit : MonoBehaviour
 
         // Update current lilypad
         _currentLilyPad = newLilyPad;
+
+        CheckCollectFly(_currentLilyPad,
+            FindObjectsByType<FlyPickup>(FindObjectsSortMode.None).Select(fly => fly.flyNode).ToList());
+    }
+
+    private void CheckCollectFly(BasicNode currentLilypad, List<BasicNode> FlyNodes)
+    {
+        // Debug.Log($"current: {currentLilypad.name} id={currentLilypad.GetInstanceID()}", currentLilypad);
+        // foreach (BasicNode node in FlyNodes)
+        //     Debug.Log($"fly node: {node.name} id={node.GetInstanceID()}", node);
+
+        if (FlyNodes.Any(node => node.transform == currentLilypad.transform))
+        {
+            Debug.Log("FlyNodes Contains Current");
+            currentLilypad.transform.GetComponentInChildren<FlyPickup>().Collect(this);
+        }
     }
 
     // Actual piece movement logic
@@ -367,6 +384,7 @@ public class FrogUnit : MonoBehaviour
         if (egg == null) egg = eggObject.AddComponent<DecoyEgg>(); // safety if the prefab is missing it
         egg.Init(currentPad, this);
         _activeEgg = egg;
+        AudioManager.Instance?.PlayLayEgg();
 
         Debug.Log($"{name} laid a decoy egg on {currentPad.name}");
         HasActedThisTurn = true;
