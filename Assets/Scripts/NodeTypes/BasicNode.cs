@@ -13,6 +13,8 @@ public abstract class BasicNode : MonoBehaviour
     public abstract bool IsTraversable { get; }
     public abstract NodeHazard NodeType { get; }
     public virtual int MaxFrogsOnPad { get { return 1; } }
+    [SerializeField]
+    protected virtual int currentFrogsOnPad;
     public virtual int CurrentFrogsOnPad { get; set; }
 
     [field: SerializeField] public bool HasFly { get; private set; } = false;
