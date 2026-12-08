@@ -56,6 +56,8 @@ public class FrogUnit : MonoBehaviour
 
     public int AssignedPlayer => _assignedPlayer;
 
+    private bool laid = false;
+
 
     [SerializeField] ScoreRender iconUI;
     [SerializeField] CrownUI crown;
@@ -371,6 +373,8 @@ public class FrogUnit : MonoBehaviour
     // Lays a decoy egg on the frog's current pad. While any eggs exist, the fish chases eggs instead of frogs.
     private void LayEgg()
     {
+        if (laid) return;
+        laid = true;
         BasicNode currentPad = GetLilyPadFrogOn();
         if (currentPad == null) return;
         if (eggPrefab == null)
