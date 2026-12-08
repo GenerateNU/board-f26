@@ -262,6 +262,10 @@ PrefabInstance:
       propertyPath: debugButtonsForMouse
       value: 
       objectReference: {fileID: 929959530}
+    - target: {fileID: 5411670380741070961, guid: e617e6c48146e28409fdbaaee72c516c, type: 3}
+      propertyPath: GlyphActionPairs.Array.data[1].id
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 6178494385404352344, guid: e617e6c48146e28409fdbaaee72c516c, type: 3}
       propertyPath: turnText
       value: 
