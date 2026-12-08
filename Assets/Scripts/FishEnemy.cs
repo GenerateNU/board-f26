@@ -32,6 +32,7 @@ public class FishEnemy : AEnemy
     // This is since first fish turn is not necessarily first EnemyTurn
     // First fish turn should always be lilyPadsPerOddTurn
     private bool oddTurn = true;
+    private bool firstTurn = true;
 
     private Vector3 lastPos;
     private List<BasicNode> Path;
@@ -41,6 +42,11 @@ public class FishEnemy : AEnemy
 
     public override void DoEnemyTurn()
     {
+        if (firstTurn)
+        {
+            _ = VideoPlayer.Instance?.PlayVideo(VideoPlayer.VideoType.FishStart);
+            firstTurn = false;
+        }
         int steps = oddTurn ? lilyPadsPerOddTurn : lilyPadsPerEvenTurn;
         oddTurn = !oddTurn;
         StartMoving(steps, true);

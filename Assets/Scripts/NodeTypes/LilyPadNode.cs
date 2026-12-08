@@ -24,10 +24,12 @@ public class LilyPadNode : BasicNode
     [SerializeField] protected GameObject[] flowerObjects;
     [Tooltip("Assuming we will generate a random number from 0-100, how many times out of 100 do we want this to show up?")]
     [SerializeField] protected float chanceOfFlower;
+    [SerializeField] protected bool isStartingPad;
     private Transform padTransform;
 
-    protected virtual void Awake()
+    protected override void Awake()
     {
+        base.Start();
         if (randomizeLook) { RandomizeLook(visualOptions); }
         if (flowerObjects.Length > 0 && chanceOfFlower > 0) { AddFlower(); }
     }

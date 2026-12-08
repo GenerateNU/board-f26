@@ -48,7 +48,6 @@ public class AlligatorNode : BasicNode
         {
             Debug.Log("Alligator node is missing a renderer, will not be able to update materials.");
         }
-        base.Start();
     }
 
     public override void CroakUsedOnPad()

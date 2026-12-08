@@ -4,10 +4,13 @@ using System.Threading.Tasks;
 public class VideoPlayer : MonoBehaviour
 {
     public static VideoPlayer Instance;
-    public enum VideoType { EatenFish, EatenAlligator }
+    public enum VideoType { EatenFish, EatenAlligator, FishStart, GameLoss }
     public bool isVideoOpen { get; private set; }
     [SerializeField] private UnityEngine.Video.VideoClip eatenFishVideo;
     [SerializeField] private UnityEngine.Video.VideoClip eatenAlligatorVideo;
+    [SerializeField] private UnityEngine.Video.VideoClip fishStartVideo;
+    [SerializeField] private UnityEngine.Video.VideoClip gameLossVideo;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -33,6 +36,12 @@ public class VideoPlayer : MonoBehaviour
                 break;
             case VideoType.EatenAlligator:
                 videoPlayer.clip = eatenAlligatorVideo;
+                break;
+            case VideoType.FishStart:
+                videoPlayer.clip = fishStartVideo;
+                break;
+            case VideoType.GameLoss:
+                videoPlayer.clip = gameLossVideo;
                 break;
         }
         gameObject.GetComponent<UnityEngine.UI.RawImage>().enabled = true;

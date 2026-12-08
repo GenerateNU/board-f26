@@ -67,6 +67,7 @@ public class FrogUnit : MonoBehaviour
     void Start()
     {
         if (_currentLilyPad == null) Debug.LogWarning($"{name} has no starting lily pad assigned.");
+        _currentLilyPad.CurrentFrogsOnPad = 1;
 
         if (TurnManager.Instance != null)
             TurnManager.Instance.RegisterFrog(this, _assignedPlayer);

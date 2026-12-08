@@ -37,10 +37,12 @@ public abstract class BasicNode : MonoBehaviour
         return this.transform == other.transform;
     }
 
-    protected virtual void Start()
+    protected virtual void Awake()
     {
         CurrentFrogsOnPad = 0;
     }
+
+    protected virtual void Start() { }
 
     // if node is walkable by current frog, highlight/vfx/etc. glows only for this node
     // Can make overrides for this if we want different vfx for different node types
