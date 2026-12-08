@@ -56,17 +56,6 @@ public class AlligatorNode : BasicNode
         alligatorEnemy.MakeAlligatorAwake(true);
     }
 
-    public void UpdateMaterial(bool alligatorAwake, Color alligatorAwakeColor, Color alligatorNormalColor)
-    { // quick check to prevent NullReferenceException during all hands
-        if (alligatorRenderer != null)
-        {
-            Color targetColor = alligatorAwake ? alligatorAwakeColor : alligatorNormalColor;
-
-            // bc it's 3d now
-            alligatorRenderer.material.SetColor("_BaseColor", targetColor);
-        }
-    }
-
     public void KillFrogsOnAlligator()
     {
         if (TurnManager.Instance.CurrentPhase != TurnManager.TurnPhase.Enemy)

@@ -3375,7 +3375,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6907435827836197681, guid: 8af7da3303cf8a34da33623ff605a70a, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7321819803220183478, guid: 8af7da3303cf8a34da33623ff605a70a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
