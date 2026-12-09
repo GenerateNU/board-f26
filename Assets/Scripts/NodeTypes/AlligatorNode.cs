@@ -68,7 +68,7 @@ public class AlligatorNode : BasicNode
         {
             if (frog.GetLilyPadFrogOn() == this)
             {
-                AudioManager.Instance?.PlayFishChomp();
+                AudioManager.Instance?.PlayAlligatorEat();
                 _ = VideoPlayer.Instance?.PlayVideo(VideoPlayer.VideoType.EatenAlligator);
                 frog.KillFrog();
             }

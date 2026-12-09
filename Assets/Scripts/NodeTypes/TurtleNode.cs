@@ -27,6 +27,10 @@ public class TurtleNode : LilyPadNode
 
         if (frog != null && frog.GetLilyPadFrogOn() == this)
         {
+            if (!_isAwake)
+            {
+                AudioManager.Instance?.PlayTurtleWake();
+            }
             _isAwake = true;
         }
     }
@@ -83,6 +87,7 @@ public class TurtleNode : LilyPadNode
 
     private void MoveTo(Vector3 position)
     {
+        AudioManager.Instance?.PlayTurtleMove();
         Vector3 movement = position - transform.position;
         transform.position = position;
 
@@ -93,7 +98,7 @@ public class TurtleNode : LilyPadNode
         {
             if (frogs[i] != null && frogs[i].GetLilyPadFrogOn() == this)
             {
-                AudioManager.Instance?.PlayTurtleMove();
+                
                 frogs[i].transform.position += movement;
             }
         }
